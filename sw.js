@@ -1,8 +1,8 @@
 // نسخه را فقط با bump.sh عوض کنید تا version.json هم هماهنگ بماند
-const VERSION = '1.0.21';
+const VERSION = '1.0.24';
 const CACHE = `pouyasys-${VERSION}`;
 const FILES = ['./', './index.html', './dejavu.html', './manifest.webmanifest', './icon.svg', './version.json',
-  './images/slide1.svg', './images/slide2.svg', './images/slide3.svg', './images/teacher-placeholder.svg', './images/wallpaper.jpg', './images/footer-gold.jpg',
+  './images/slide1.svg', './images/slide2.svg', './images/slide3.svg', './images/teacher-placeholder.svg', './images/wallpaper.jpg', './images/office.jpg', './images/footer-gold.jpg',
   './images/teacher1.jpg', './images/teacher2.jpg', './images/teacher3.jpg', './images/teacher4.jpg'];
 
 self.addEventListener('install', e => {
