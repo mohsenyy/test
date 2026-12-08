@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آموزشگاه کامپیوتر و حسابداری پویا سامانه</title>
+<meta name="description" content="آموزشگاه کامپیوتر و حسابداری پویا سامانه در گرگان، استان گلستان، تحت نظارت سازمان فنی و حرفه‌ای کل کشور">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#fff;--bg:#f4f4f1;--link:#0b5cad;--rule:#d9d9d3;--mute:#5d5d57;--mark:#f2b134}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:#0a1530;color:var(--ink);line-height:1.9}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.wall{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#050b1a url(images/wallpaper.jpg) center/cover no-repeat}
+.wall canvas{width:100%;height:100%;display:block}
+.actions .btn{background:var(--mark);color:var(--ink);border-color:var(--mark)}
+.actions .btn.alt{background:rgba(255,255,255,.1);color:#fff;border-color:#fff}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);padding-top:env(safe-area-inset-top,0)}
+.top nav{max-width:1040px;margin:auto;display:flex;align-items:center;gap:22px;height:52px;padding:0 16px;overflow-x:auto;white-space:nowrap}
+.top b{color:var(--mark);font-weight:800}
+.top a{color:#fff;text-decoration:none;font-size:.95rem}
+.top a:hover{color:var(--mark)}
+.mast{background:var(--paper);border-bottom:4px solid var(--ink);border-radius:0 0 18px 18px}
+.in{max-width:1040px;margin:auto;padding:0 16px}
+.mast .in{padding-block:40px 36px}
+.mast h1{font-size:clamp(1.7rem,6vw,2.8rem);font-weight:800;line-height:1.5;max-width:22ch}
+.mast p{color:var(--mute);margin:10px 0 22px;max-width:52ch}
+.btn{display:inline-block;background:var(--ink);color:#fff;font:600 .95rem Vazirmatn,Tahoma,sans-serif;padding:8px 22px;border:2px solid var(--ink);border-radius:10px;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);margin-inline-start:8px}
+#install[hidden]{display:none}
+.car{max-width:1040px;margin:16px auto 0;padding:0 16px}
+.car-box{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/8;background:#222}
+@media(max-width:600px){.car-box{aspect-ratio:4/3}}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;inset-inline:0;bottom:0;padding:56px 22px 44px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.cap h1,.cap h2{font-size:clamp(1.3rem,4.5vw,2.4rem);font-weight:800;line-height:1.5}
+.cap p{margin-top:4px;font-size:.95rem;opacity:.92;max-width:52ch}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.car-btn.prev{inset-inline-start:10px}.car-btn.next{inset-inline-end:10px}
+.dots{position:absolute;bottom:12px;inset-inline:0;display:flex;justify-content:center;align-items:center;gap:8px}
+.dots button{border:0;cursor:pointer}
+.dots .d{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);padding:0}
+.dots .d[aria-current="true"]{background:var(--mark);transform:scale(1.25)}
+.dots .pp{background:rgba(0,0,0,.55);color:#fff;border-radius:10px;font-size:.65rem;padding:3px 8px;margin-inline-end:6px}
+.actions{padding-block:18px 0}
+#teachers{background:radial-gradient(circle at 20% 0,rgba(255,255,255,.08),transparent 45%),radial-gradient(circle at 90% 100%,rgba(11,92,173,.35),transparent 50%),#0f1d3a;color:#fff;border:0}
+#teachers h2{border-color:var(--mark)}
+.tgrid{display:grid;gap:26px 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tcard{text-align:center}
+.tcard img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block;margin:0 auto 10px;background:#e4e4de}
+.tcard h3{font-size:1.2rem;font-weight:800;line-height:1.6;color:#fff;margin-top:4px}
+.tcard h3::after{content:"";display:block;width:36px;height:3px;background:var(--mark);margin:4px auto 6px;border-radius:2px}
+.tcard .role{color:#c5d0e6;font-size:.9rem;line-height:1.7;margin-bottom:8px}
+.tcard .rolelink{color:var(--mark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tcard h4{font-size:.8rem;color:var(--mark);margin:8px 0 0}
+.tcard ul{list-style:none;padding:0;font-size:.8rem;color:#dbe3f3;line-height:1.7}
+.rec-grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.rec h3{font-size:1.05rem;font-weight:800;color:var(--link);margin-bottom:12px}
+.tl{list-style:none;padding:0;padding-inline-start:16px;border-inline-start:3px solid var(--mark)}
+.tl li{position:relative;padding-bottom:16px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;inset-inline-start:-25px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--mark)}
+.tl .y{display:block;color:#8a5a00;font-weight:800;font-size:.85rem}
+.tl strong{display:block}
+.tl .d{color:var(--mute);font-size:.92rem}
+.layout{display:grid;gap:36px;padding-block:32px 48px}
+@media(min-width:860px){.layout{grid-template-columns:minmax(0,1fr) 300px}}
+h2{font-size:1.3rem;font-weight:800;border-bottom:3px solid var(--ink);padding-bottom:4px;margin:0 0 14px}
+section{margin-bottom:36px;background:var(--paper);padding:20px;border:1px solid var(--rule);border-radius:14px}
+.list{list-style:none;padding:0}
+.list li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.list li:last-child{border:0}
+.list strong{display:block}
+.list.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));column-gap:24px}
+.list span{color:var(--mute);font-size:.92rem}
+.about p{max-width:62ch}
+aside .box{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:16px;margin-bottom:20px;border-radius:14px}
+aside h3{font-size:1rem;font-weight:800;margin-bottom:8px}
+aside ul{list-style:none;padding:0}
+aside li{padding:5px 0;border-bottom:1px dotted var(--rule)}
+aside li:last-child{border:0}
+address{font-style:normal;display:grid;gap:4px;font-size:.95rem}
+footer{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.5)),#1a0f05 url(images/footer-gold.jpg) center/cover no-repeat;color:#f1e8dc;padding:32px 0 20px;font-size:.92rem;border-radius:18px 18px 0 0}
+.fcols{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+footer h4{color:var(--mark);margin-bottom:6px}
+footer ul{list-style:none;padding:0}
+footer a{color:#fff}
+.legal{margin-top:22px;border-top:1px solid rgba(255,255,255,.28);padding-top:12px;text-align:center}
+.ver{margin-top:6px;font-size:.85rem}
+.linkbtn{background:none;border:0;color:var(--mark);font:inherit;text-decoration:underline;cursor:pointer;padding:0 6px}
+#update{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--ink);color:#fff;border:2px solid var(--mark);border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:520px;margin-inline:auto}
+#update[hidden]{display:none}
+#update .btn{background:var(--mark);color:var(--ink);border-color:var(--mark)}
+#offline{position:fixed;inset-inline:0;bottom:0;background:var(--mark);color:var(--ink);text-align:center;padding:6px;border-radius:14px 14px 0 0;font-size:.9rem;transform:translateY(100%);transition:transform .2s}
+#offline.on{transform:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"><canvas id="powder"></canvas></div>
+<header class="top"><nav aria-label="منوی اصلی">
+  <b>پویا سامانه</b>
+  <a href="#computer">کامپیوتر</a><a href="#accounting">حسابداری</a><a href="#services">خدمات</a><a href="#teachers">اساتید</a><a href="#records">سوابق</a><a href="#about">درباره ما</a><a href="#contact">تماس و ثبت‌نام</a>
+</nav></header>
+
+<div class="car" role="region" aria-roledescription="carousel" aria-label="تصاویر آموزشگاه">
+  <div class="car-box">
+    <figure class="slide on"><img src="images/slide1.svg" alt="">
+      <figcaption class="cap"><h1>آموزش کامپیوتر و حسابداری در گرگان</h1><p>آموزشگاه کامپیوتر و حسابداری پویا سامانه — تحت نظارت سازمان فنی و حرفه‌ای کل کشور، استان گلستان.</p></figcaption></figure>
+    <figure class="slide"><img src="images/slide2.svg" alt="" loading="lazy">
+      <figcaption class="cap"><h2>دوره‌های کامپیوتر</h2><p>از ICDL و پایتون تا شبکه و پایگاه داده.</p></figcaption></figure>
+    <figure class="slide"><img src="images/slide3.svg" alt="" loading="lazy">
+      <figcaption class="cap"><h2>دوره‌های حسابداری و مالی</h2><p>حسابداری جامع از صفر تا صد، ویژه بازار کار.</p></figcaption></figure>
+    <button class="car-btn prev" aria-label="تصویر قبلی">›</button>
+    <button class="car-btn next" aria-label="تصویر بعدی">‹</button>
+    <div class="dots"><button class="pp" aria-label="توقف نمایش خودکار">❚❚</button></div>
+  </div>
+</div>
+<div class="in actions">
+  <a class="btn" href="#contact">ثبت‌نام و مشاوره</a>
+  <button class="btn alt" id="install" hidden>نصب اپ</button>
+</div>
+
+<main class="in layout">
+<div>
+  <section id="computer">
+    <h2>دوره‌های کامپیوتر</h2>
+    <ul class="list cols">
+      <li><strong><bdi dir="ltr">ICDL</bdi></strong></li>
+      <li><strong><bdi dir="ltr">MSP</bdi></strong></li>
+      <li><strong><bdi dir="ltr">SQL Server</bdi></strong></li>
+      <li><strong><bdi dir="ltr">Python</bdi></strong></li>
+      <li><strong><bdi dir="ltr">Adobe Photoshop</bdi></strong></li>
+      <li><strong><bdi dir="ltr">Adobe Illustrator</bdi></strong></li>
+      <li><strong><bdi dir="ltr">Adobe Premiere</bdi></strong></li>
+      <li><strong><bdi dir="ltr">3ds Max</bdi></strong></li>
+      <li><strong><bdi dir="ltr">AutoCAD</bdi></strong></li>
+      <li><strong><bdi dir="ltr">SPSS</bdi></strong></li>
+      <li><strong><bdi dir="ltr">Network+</bdi></strong></li>
+      <li><strong><bdi dir="ltr">GIS</bdi></strong></li>
+      <li><strong><bdi dir="ltr">MySQL</bdi></strong></li>
+      <li><strong><bdi dir="ltr">Hardware</bdi></strong></li>
+    </ul>
+  </section>
+  <section id="accounting">
+    <h2>دوره‌های حسابداری و مالی</h2>
+    <ul class="list">
+      <li><strong>حسابداری جامع از صفر تا صد</strong><span>ویژه بازار کار</span></li>
+    </ul>
+  </section>
+  <section id="services">
+    <h2>خدمات اجرایی و پروژه‌ای</h2>
+    <ul class="list">
+      <li><strong>مشاوره مالیاتی و سامانه مودیان</strong></li>
+      <li><strong>بهبود فرایندهای حسابداری</strong></li>
+      <li><strong>مکانیزه کردن عملیات حسابداری</strong></li>
+      <li><strong>طراحی سیستم کنترل‌های داخلی مالی</strong></li>
+      <li><strong>بهبود فرایند بستن حساب‌ها و تهیه صورت‌های مالی</strong></li>
+      <li><strong>تدوین دستورالعمل‌ها و استانداردسازی روش‌های مالی</strong></li>
+    </ul>
+  </section>
+  <section id="teachers">
+    <h2>اساتید</h2>
+    <div class="tgrid">
+      <article class="tcard"><img src="images/teacher1.jpg" alt="تصویر روح‌الله غلامی" loading="lazy" onerror="this.onerror=null;this.src='images/teacher-placeholder.svg'">
+        <h3>روح‌الله غلامی</h3><p class="role">کارشناس ارشد مدیریت مالی</p>
+        <p class="role"><a class="rolelink" href="dejavu.html">نماینده فروش محصولات دژاوو در استان گلستان</a></p></article>
+      <article class="tcard"><img src="images/teacher2.jpg" alt="تصویر محسن یعقوبی" loading="lazy" onerror="this.onerror=null;this.src='images/teacher-placeholder.svg'">
+        <h3>محسن یعقوبی</h3><p class="role">کارشناس ارشد مهندسی نرم‌افزار</p></article>
+      <article class="tcard"><img src="images/teacher3.jpg" alt="تصویر مهدی یعقوبی" loading="lazy" onerror="this.onerror=null;this.src='images/teacher-placeholder.svg'">
+        <h3>مهدی یعقوبی</h3><p class="role">دکترای هوش مصنوعی</p></article>
+      <article class="tcard"><img src="images/teacher4.jpg" alt="تصویر محمود یعقوبی" loading="lazy" onerror="this.onerror=null;this.src='images/teacher-placeholder.svg'">
+        <h3>محمود یعقوبی</h3><p class="role">کارشناس ارشد مهندسی نرم‌افزار</p></article>
+    </div>
+  </section>
+  <section id="records">
+    <h2>سوابق اجرایی و آموزشی</h2>
+    <div class="rec-grid">
+      <div class="rec"><h3>سوابق اجرایی</h3>
+      <ul class="tl">
+        <li><span class="y">سال</span><strong>عنوان سابقه اجرایی</strong><span class="d">توضیح کوتاه درباره این سابقه.</span></li>
+        <li><span class="y">سال</span><strong>عنوان سابقه اجرایی</strong><span class="d">توضیح کوتاه درباره این سابقه.</span></li>
+        <li><span class="y">سال</span><strong>عنوان سابقه اجرایی</strong><span class="d">توضیح کوتاه درباره این سابقه.</span></li>
+      </ul></div>
+      <div class="rec"><h3>سوابق آموزشی</h3>
+      <ul class="tl">
+        <li><span class="y">سال</span><strong>عنوان سابقه آموزشی</strong><span class="d">توضیح کوتاه درباره این سابقه.</span></li>
+        <li><span class="y">سال</span><strong>عنوان سابقه آموزشی</strong><span class="d">توضیح کوتاه درباره این سابقه.</span></li>
+        <li><span class="y">سال</span><strong>عنوان سابقه آموزشی</strong><span class="d">توضیح کوتاه درباره این سابقه.</span></li>
+      </ul></div>
+    </div>
+  </section>
+  <section id="about" class="about">
+    <h2>درباره آموزشگاه</h2>
+    <p>آموزشگاه کامپیوتر و حسابداری پویا سامانه در شهر گرگان، استان گلستان فعالیت می‌کند و تحت نظارت سازمان فنی و حرفه‌ای کل کشور است.</p>
+  </section>
+</div>
+
+<aside>
+  <div class="box" id="contact">
+    <h3>تماس و ثبت‌نام</h3>
+    <address>
+      <span>گرگان، نبش عدالت ۵۸، مجتمع ساوا، طبقه سوم، واحد ۳۶</span>
+      <span>تلفن آموزشگاه: <a href="tel:+981732007422" dir="ltr">017 3200 7422</a></span>
+      <span>تلفن همراه: <a href="tel:+989112755805" dir="ltr">0911 275 5805</a></span>
+      <span>تلفن همراه: <a href="tel:+989120039044" dir="ltr">0912 003 9044</a></span>
+      <span>ایمیل: <a href="mailto:mohsen.yy@gmail.com" dir="ltr">mohsen.yy@gmail.com</a></span>
+    </address>
+    <p style="margin-top:12px"><a class="btn" href="tel:+989112755805">تماس بگیرید</a></p>
+  </div>
+  <div class="box">
+    <h3>دسترسی سریع</h3>
+    <ul><li><a href="#computer">دوره‌های کامپیوتر</a></li><li><a href="#accounting">دوره‌های حسابداری و مالی</a></li><li><a href="#services">خدمات اجرایی و پروژه‌ای</a></li><li><a href="#records">سوابق اجرایی و آموزشی</a></li><li><a href="#about">درباره آموزشگاه</a></li></ul>
+  </div>
+</aside>
+</main>
+
+<footer><div class="in">
+  <div class="fcols">
+    <div><h4>دوره‌ها</h4><ul><li><a href="#computer">کامپیوتر</a></li><li><a href="#accounting">حسابداری و مالی</a></li><li><a href="#services">خدمات اجرایی</a></li></ul></div>
+    <div><h4>آموزشگاه</h4><ul><li>گرگان، استان گلستان</li><li>تحت نظارت سازمان فنی و حرفه‌ای</li></ul></div>
+    <div><h4>ارتباط</h4><ul><li><a href="tel:+981732007422" dir="ltr">017 3200 7422</a></li><li><a href="tel:+989112755805" dir="ltr">0911 275 5805</a></li><li><a href="tel:+989120039044" dir="ltr">0912 003 9044</a></li></ul></div>
+  </div>
+  <div class="legal">
+    <div>© آموزشگاه کامپیوتر و حسابداری پویا سامانه</div>
+    <div class="ver">نسخه <span id="ver" dir="ltr">…</span>
+      <button class="linkbtn" id="check">بررسی به‌روزرسانی</button><span id="status" role="status"></span></div>
+  </div>
+</div></footer>
+
+<div id="update" role="alert" hidden>
+  <span>نسخه جدید آماده است.</span>
+  <button class="btn" id="apply">به‌روزرسانی</button>
+</div>
+<div id="offline" role="status">آفلاین هستید؛ نسخه ذخیره‌شده نمایش داده می‌شود.</div>
+
+<script>
+const verEl=document.getElementById('ver'),statusEl=document.getElementById('status');
+const updBox=document.getElementById('update');
+let reg,refreshing=false;
+fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{verEl.textContent=j.version}).catch(()=>{verEl.textContent='—'});
+function showUpdate(w){
+  updBox.hidden=false;
+  document.getElementById('apply').onclick=()=>w.postMessage({type:'SKIP_WAITING'});
+}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(refreshing)return;refreshing=true;location.reload();
+  });
+  addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').then(r=>{
+      reg=r;
+      if(r.waiting&&navigator.serviceWorker.controller)showUpdate(r.waiting);
+      r.addEventListener('updatefound',()=>{
+        const w=r.installing;
+        w.addEventListener('statechange',()=>{
+          if(w.state==='installed'&&navigator.serviceWorker.controller)showUpdate(w);
+        });
+      });
+      setInterval(()=>r.update().catch(()=>{}),60*60*1000);
+    }).catch(()=>{});
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&reg)reg.update().catch(()=>{});
+  });
+}
+document.getElementById('check').addEventListener('click',async()=>{
+  if(!reg){statusEl.textContent=' (در دسترس نیست)';return}
+  statusEl.textContent=' در حال بررسی…';
+  try{await reg.update()}catch(e){statusEl.textContent=' خطا در اتصال';return}
+  setTimeout(()=>{statusEl.textContent=(reg.waiting||reg.installing)?' نسخه جدید پیدا شد':' آخرین نسخه نصب است'},1200);
+});
+let deferred;
+const btn=document.getElementById('install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=false});
+btn.addEventListener('click',async()=>{
+  if(!deferred)return;
+  deferred.prompt();await deferred.userChoice;deferred=null;btn.hidden=true;
+});
+addEventListener('appinstalled',()=>{btn.hidden=true});
+const off=document.getElementById('offline');
+const sync=()=>off.classList.toggle('on',!navigator.onLine);
+addEventListener('online',sync);addEventListener('offline',sync);sync();
+</script><script>
+(()=>{
+  const box=document.querySelector('.car-box'),sl=[...box.querySelectorAll('.slide')],dots=box.querySelector('.dots'),pp=dots.querySelector('.pp');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let i=0,t=null,paused=reduce.matches;
+  sl.forEach((_,k)=>{const d=document.createElement('button');d.className='d';d.setAttribute('aria-label','تصویر '+(k+1));d.onclick=()=>show(k);dots.appendChild(d)});
+  const ds=[...dots.querySelectorAll('.d')];
+  function show(n){i=(n+sl.length)%sl.length;sl.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});ds.forEach((d,k)=>d.setAttribute('aria-current',k===i))}
+  function stop(){clearInterval(t);t=null}
+  function run(){stop();if(!paused&&!document.hidden)t=setInterval(()=>show(i+1),3000)}
+  box.querySelector('.prev').onclick=()=>{show(i-1);run()};
+  box.querySelector('.next').onclick=()=>{show(i+1);run()};
+  ds.forEach(d=>d.addEventListener('click',run));
+  function label(){pp.textContent=paused?'▶':'❚❚';pp.setAttribute('aria-label',paused?'ادامه نمایش خودکار':'توقف نمایش خودکار')}
+  pp.onclick=()=>{paused=!paused;label();run()};
+  box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',run);
+  box.addEventListener('focusin',stop);box.addEventListener('focusout',run);
+  document.addEventListener('visibilitychange',run);
+  show(0);label();run();
+})();
+</script><script>
+(()=>{
+  const cv=document.getElementById('powder');if(!cv)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
+  if(!gl){cv.style.display='none';return}
+  const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const FS=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform sampler2D tex;uniform vec2 res;uniform vec2 img;uniform float t;
+vec2 rot(vec2 d,float a){float c=cos(a),s=sin(a);return vec2(c*d.x-s*d.y,s*d.x+c*d.y);}
+vec2 warp(vec2 p,float t,float ph){
+  vec2 c=vec2(.5);vec2 d=p-c;float r=length(d);
+  float edge=smoothstep(.15,.8,r);
+  float a=sin(t*.35+ph)*1.2*(1.-smoothstep(0.,.85,r));
+  p=c+rot(d,a);
+  for(int i=0;i<4;i++){
+    float f=float(i);
+    p+=(.055+.05*edge)/(1.+f*.6)*vec2(
+      sin(p.y*(3.+f*1.7)+t*(.5+.2*f)+ph+f*1.3),
+      cos(p.x*(3.+f*1.3)-t*(.45+.25*f)+ph*1.7+f));
+  }
+  return p;
+}
+vec3 look(vec2 p){
+  vec2 k=res/(img*max(res.x/img.x,res.y/img.y));
+  vec2 u=(p-.5)*k+.5;
+  u=1.-abs(1.-mod(u,2.));
+  return texture2D(tex,u).rgb;
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/res;
+  vec3 c1=look(warp(uv,t,0.));
+  vec3 c2=look(warp(uv,t+3.7,2.1));
+  gl_FragColor=vec4(mix(c1,c2,.5),1.);
+}`;
+  function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null}
+  const vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS);
+  if(!vs||!fs){cv.style.display='none';return}
+  const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.style.display='none';return}
+  gl.useProgram(pr);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(pr,n);
+  const uRes=U('res'),uImg=U('img'),uT=U('t');
+  const img=new Image();
+  let ready=false,T=0,raf=0,last=0;
+  function size(){
+    const s=.75;cv.width=Math.max(2,Math.round(innerWidth*s));cv.height=Math.max(2,Math.round(innerHeight*s));
+    gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uRes,cv.width,cv.height);
+    if(ready&&(reduce||!raf))draw();
+  }
+  function draw(){gl.uniform1f(uT,T);gl.drawArrays(gl.TRIANGLES,0,3)}
+  function loop(now){
+    const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+    T+=dt*.12;draw();raf=requestAnimationFrame(loop);
+  }
+  function go(){
+    cancelAnimationFrame(raf);raf=0;
+    if(reduce||document.hidden||!ready)return;
+    last=performance.now();raf=requestAnimationFrame(loop);
+  }
+  img.onload=()=>{
+    const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.uniform1i(U('tex'),0);gl.uniform2f(uImg,img.width,img.height);
+    ready=true;size();draw();go();
+  };
+  img.onerror=()=>{cv.style.display='none'};
+  img.src='images/wallpaper.jpg';
+  addEventListener('resize',size);
+  document.addEventListener('visibilitychange',go);
+})();
+</script>
+</body>
+</html>
