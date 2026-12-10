@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>پنل مدیریت | آموزشگاه پویا سامانه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--menu:#2a6c7c;--ink:#16212b;--bg:#eef3f5;--line:#d3dde2;--mute:#5b6b76;--mark:#f2b134;--bad:#b3261e;--ok:#1b7a3d}
+*{box-sizing:border-box;margin:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;padding-bottom:84px}
+.bar{background:var(--menu);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.bar b{font-weight:800;margin-inline-end:auto}
+.bar a,.bar button{color:#fff;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
+.wrap{max-width:900px;margin:18px auto;padding:0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:1.1rem;font-weight:800;margin-bottom:10px}
+h3{font-size:.98rem;font-weight:800;margin:14px 0 6px;color:var(--menu)}
+.f{display:block;margin-bottom:12px}
+.f span{display:block;font-size:.88rem;font-weight:600;margin-bottom:2px}
+.f small{display:block;color:var(--mute);font-size:.8rem}
+input,textarea,select{width:100%;font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(42,108,124,.35);border-color:var(--menu)}
+button{font:inherit;cursor:pointer}
+.b1{background:var(--menu);color:#fff;border:0;border-radius:10px;padding:9px 22px;font-weight:600}
+.b2{background:#fff;color:var(--menu);border:1.5px solid var(--menu);border-radius:10px;padding:8px 16px;font-weight:600}
+.b1:disabled,.b2:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tabs button{white-space:nowrap;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:600;color:var(--ink)}
+.tabs button[aria-current=true]{background:var(--menu);color:#fff;border-color:var(--menu)}
+.item{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fafcfd}
+.ctl{display:flex;gap:6px;justify-content:flex-end;margin-bottom:6px}
+.ctl button{border:1.5px solid var(--line);background:#fff;border-radius:8px;width:34px;height:30px}
+.ctl .del{color:var(--bad);border-color:var(--bad)}
+.add{background:#fff;border:1.5px dashed var(--menu);color:var(--menu);border-radius:10px;padding:8px 14px;font-weight:600;width:100%}
+.row2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.row3{display:grid;gap:10px;grid-template-columns:110px 1fr 1fr}
+@media(max-width:600px){.row2,.row3{grid-template-columns:1fr}}
+details{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fff}
+summary{cursor:pointer;font-weight:600}
+.imgpick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.imgpick .prev{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#e4e9ec}
+.imgpick select{flex:1;min-width:160px;width:auto}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.thumb{border:1.5px solid var(--line);border-radius:12px;padding:8px;background:#fff;text-align:center;font-size:.85rem}
+.thumb img{width:100%;height:110px;object-fit:cover;border-radius:8px;background:#e4e9ec}
+.thumb div{word-break:break-all;margin:4px 0}
+.thumb button{margin:2px;padding:4px 10px;font-size:.8rem;border-radius:8px;border:1.5px solid var(--menu);background:#fff;color:var(--menu)}
+.thumb .del{border-color:var(--bad);color:var(--bad)}
+.savebar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.msg{margin-inline-end:auto;font-size:.9rem}
+.msg.ok{color:var(--ok)}.msg.warn{color:#8a5a00}.msg.err{color:var(--bad)}
+[hidden]{display:none!important}
+.note{background:#fff8e6;border:1px solid #f0d58a;border-radius:10px;padding:10px 12px;font-size:.88rem;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header class="bar"><b>پنل مدیریت پویا سامانه</b><a href="index.html" target="_blank" rel="noopener">مشاهده سایت</a><button id="logout" hidden>خروج</button></header>
+
+<main id="login" class="wrap">
+  <div class="card">
+    <h2>ورود</h2>
+    <div class="note">برای ورود به یک «توکن دسترسی GitHub» نیاز دارید که فقط به همین مخزن، با دسترسی <b>Contents: Read and write</b> داده شده باشد. توکن فقط در مرورگر شما می‌ماند و جای دیگری فرستاده نمی‌شود. روی رایانه‌ی عمومی گزینه‌ی «به‌خاطر بسپار» را روشن نکنید.</div>
+    <label class="f"><span>مخزن (کاربر/نام)</span><input id="repo" dir="ltr"></label>
+    <label class="f"><span>شاخه</span><input id="branch" dir="ltr"></label>
+    <label class="f"><span>توکن دسترسی</span><input id="token" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_…"></label>
+    <label class="f"><input id="remember" type="checkbox" style="width:auto"> به‌خاطر بسپار (فقط روی رایانه‌ی شخصی)</label>
+    <button class="b1" id="connect">ورود</button>
+    <p id="loginmsg" class="msg err" style="margin-top:10px"></p>
+  </div>
+</main>
+
+<main id="app" class="wrap" hidden>
+  <nav class="tabs" id="tabs" aria-label="بخش‌ها"></nav>
+  <div id="pane"></div>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <span id="msg" class="msg"></span>
+  <button class="b2" id="dl" type="button">دانلود پشتیبان</button>
+  <button class="b1" id="save" type="button">ذخیره و انتشار</button>
+</div>
+
+<script>
+const LS='pouya_admin_cfg';
+let cfg=Object.assign({repo:'mohsenyy/test',branch:'master',token:'',remember:false},JSON.parse(localStorage.getItem(LS)||'null')||{});
+let data=null,sha=null,imgs=[],dirty=false,tab='contact',bust=Date.now();
+const $=s=>document.querySelector(s);
+
+function h(tag,props,...kids){
+  const e=document.createElement(tag);
+  for(const [k,v] of Object.entries(props||{})){
+    if(v==null||v===false)continue;
+    if(k==='class')e.className=v;
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+    else if(['value','checked','disabled','selected','src'].includes(k))e[k]=v;
+    else e.setAttribute(k,v===true?'':v);
+  }
+  kids.flat(9).forEach(c=>{if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c))});
+  return e;
+}
+function say(text,cls){const m=$('#msg');m.textContent=text;m.className='msg '+(cls||'')}
+function touch(){dirty=true;say('تغییرات ذخیره‌نشده','warn')}
+
+/* ---------- GitHub API ---------- */
+async function gh(path,opt={}){
+  const base='https://api.github.com/repos/'+cfg.repo;
+  const r=await fetch(path?base+'/'+path:base,{...opt,headers:{Accept:'application/vnd.github+json','Content-Type':'application/json',Authorization:'Bearer '+cfg.token}});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const er=new Error(m||('خطا '+r.status));er.status=r.status;throw er}
+  return r.status===204?null:r.json();
+}
+const u8b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const strb64=t=>u8b64(new TextEncoder().encode(t));
+const b64str=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const ref=()=>'?ref='+encodeURIComponent(cfg.branch);
+
+async function loadImages(){
+  const l=await gh('contents/images'+ref());
+  imgs=l.filter(x=>x.type==='file').map(x=>({name:x.name,sha:x.sha,size:x.size}));
+}
+function ensure(){
+  const D=data;D.contact=D.contact||{};D.contact.phones=D.contact.phones||[];D.social=D.social||{};
+  D.courses=D.courses||{};D.courses.computer=D.courses.computer||[];D.courses.accounting=D.courses.accounting||[];D.courses.services=D.courses.services||[];
+  D.slides=D.slides||[];D.teachers=D.teachers||[];
+  D.teachers.forEach(t=>{t.link=t.link||{text:'',href:''};t.records=t.records||{};['edu','research','exec'].forEach(k=>t.records[k]=t.records[k]||[])});
+  D.records=D.records||{};D.records.exec=D.records.exec||[];D.records.edu=D.records.edu||[];D.dejavu=D.dejavu||{};
+}
+async function connect(){
+  const repo=await gh('');
+  if(!repo.permissions||!repo.permissions.push)throw new Error('این توکن اجازه‌ی نوشتن در مخزن را ندارد.');
+  const f=await gh('contents/content.json'+ref());
+  data=JSON.parse(b64str(f.content));sha=f.sha;ensure();
+  await loadImages();
+  $('#login').hidden=true;$('#app').hidden=false;$('#savebar').hidden=false;$('#logout').hidden=false;
+  drawTabs();draw();say('آماده');
+}
+async function save(){
+  const b=$('#save');b.disabled=true;say('در حال ذخیره…');
+  try{
+    data.updated=Date.now();
+    const r=await gh('contents/content.json',{method:'PUT',body:JSON.stringify({message:'ویرایش محتوا از پنل مدیریت',content:strb64(JSON.stringify(data,null,2)),sha,branch:cfg.branch})});
+    sha=r.content.sha;dirty=false;say('ذخیره شد. تا ۱ تا ۲ دقیقه‌ی دیگر روی سایت دیده می‌شود.','ok');
+  }catch(e){say(e.status===409||e.status===422?'تغییر هم‌زمان دیگری ثبت شده؛ صفحه را تازه کنید و دوباره وارد شوید.':'خطا: '+e.message,'err')}
+  b.disabled=false;
+}
+
+/* ---------- images ---------- */
+function toBlob(file,ext,max){
+  return new Promise((res,rej)=>{
+    if(ext==='svg')return file.type==='image/svg+xml'?res(file):rej(new Error('برای SVG باید فایل SVG بدهید.'));
+    const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{
+      const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),hh=Math.round(im.naturalHeight*k);
+      const c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d');
+      const mime=ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg';
+      if(mime==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,w,hh)}
+      x.drawImage(im,0,0,w,hh);
+      c.toBlob(b=>{URL.revokeObjectURL(u);b?res(b):rej(new Error('تبدیل تصویر ناموفق بود.'))},mime,.88);
+    };
+    im.onerror=()=>rej(new Error('این فایل تصویر معتبر نیست.'));im.src=u;
+  });
+}
+async function putImage(name,blob,retry){
+  const u=new Uint8Array(await blob.arrayBuffer()),ex=imgs.find(i=>i.name===name);
+  const body={message:(ex?'جایگزینی عکس ':'افزودن عکس ')+name,content:u8b64(u),branch:cfg.branch};if(ex)body.sha=ex.sha;
+  try{
+    const r=await gh('contents/images/'+encodeURIComponent(name),{method:'PUT',body:JSON.stringify(body)});
+    const rec={name,sha:r.content.sha,size:r.content.size},i=imgs.findIndex(x=>x.name===name);i>=0?imgs[i]=rec:imgs.push(rec);bust=Date.now();
+  }catch(e){if(!retry&&(e.status===409||e.status===422)){await loadImages();return putImage(name,blob,true)}throw e}
+}
+function extOf(f){return /png/.test(f.type)?'png':/webp/.test(f.type)?'webp':/svg/.test(f.type)?'svg':'jpg'}
+async function uploadNew(file,max){
+  let base=(file.name||'img').replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'img';
+  const ext=extOf(file);let name=base+'.'+ext;
+  if(imgs.some(i=>i.name===name))name=base+'-'+Date.now().toString(36)+'.'+ext;
+  await putImage(name,await toBlob(file,ext,max));return 'images/'+name;
+}
+function pickFile(cb){
+  const i=h('input',{type:'file',accept:'image/*',onchange:()=>{if(i.files[0])cb(i.files[0])}});i.click();
+}
+function imgPicker(obj,key,max){
+  const prev=h('img',{class:'prev',alt:''}),sel=h('select',{onchange:()=>{obj[key]=sel.value;prev.src=sel.value+'?t='+bust;touch()}});
+  const up=h('button',{type:'button',class:'b2',onclick:()=>pickFile(async f=>{
+    up.disabled=true;say('در حال آپلود عکس…');
+    try{obj[key]=await uploadNew(f,max);fill();touch();say('عکس آپلود شد. برای اعمال روی سایت «ذخیره و انتشار» را بزنید.','warn')}catch(e){say('خطا: '+e.message,'err')}
+    up.disabled=false;
+  })},'آپلود عکس جدید');
+  function fill(){
+    sel.replaceChildren();const cur=obj[key]||'',names=imgs.map(i=>'images/'+i.name);if(cur&&!names.includes(cur))names.unshift(cur);
+    names.forEach(n=>sel.append(h('option',{value:n,selected:n===cur},n.replace(/^images\//,''))));
+    prev.src=cur?cur+'?t='+bust:'';
+  }
+  fill();
+  return h('div',{class:'imgpick'},prev,sel,up);
+}
+
+/* ---------- form helpers ---------- */
+function field(label,obj,key,o={}){
+  const el=o.area?h('textarea',{rows:o.rows||3}):h('input',{type:'text'});
+  el.value=obj[key]==null?'':obj[key];if(o.dir)el.dir=o.dir;if(o.ph)el.placeholder=o.ph;
+  el.addEventListener('input',()=>{obj[key]=el.value;touch()});
+  return h('label',{class:'f'},h('span',{},label),el,o.hint?h('small',{},o.hint):null);
+}
+function ctl(arr,i,draw){
+  const mv=d=>()=>{const j=i+d;[arr[j],arr[i]]=[arr[i],arr[j]];draw();touch()};
+  return h('div',{class:'ctl'},
+    h('button',{type:'button',title:'بالا',disabled:i===0,onclick:mv(-1)},'↑'),
+    h('button',{type:'button',title:'پایین',disabled:i===arr.length-1,onclick:mv(1)},'↓'),
+    h('button',{type:'button',class:'del',title:'حذف',onclick:()=>{if(confirm('این مورد حذف شود؟')){arr.splice(i,1);draw();touch()}}},'✕'));
+}
+function listEditor(arr,factory,itemUI,addLabel){
+  const box=h('div');
+  const draw=()=>{
+    box.replaceChildren();
+    arr.forEach((it,i)=>box.append(h('div',{class:'item'},ctl(arr,i,draw),itemUI(it,i,draw))));
+    box.append(h('button',{type:'button',class:'add',onclick:()=>{arr.push(factory());draw();touch()}},addLabel||'+ افزودن'));
+  };
+  draw();return box;
+}
+function strList(arr,label,ph){
+  return listEditor(arr,()=>'',(it,i)=>{
+    const el=h('input',{type:'text',placeholder:ph||''});el.value=arr[i];el.addEventListener('input',()=>{arr[i]=el.value;touch()});
+    return h('label',{class:'f'},h('span',{},label),el);
+  },'+ افزودن');
+}
+const recList=(arr)=>listEditor(arr,()=>({year:'',title:'',desc:''}),it=>h('div',{},
+  h('div',{class:'row3'},field('سال',it,'year'),field('عنوان',it,'title'),field('توضیح (اختیاری)',it,'desc'))),'+ افزودن سابقه');
+
+/* ---------- tabs ---------- */
+const TABS=[
+ ['contact','تماس و عمومی',()=>{
+   const c=data.contact,s=data.social;
+   return h('div',{},
+     h('div',{class:'card'},h('h2',{},'درباره آموزشگاه'),field('متن «درباره آموزشگاه»',data,'about',{area:1,rows:4})),
+     h('div',{class:'card'},h('h2',{},'اطلاعات تماس'),
+       field('آدرس',c,'address',{area:1,rows:2}),
+       field('ایمیل',c,'email',{dir:'ltr'}),
+       field('جستجوی نقشه',c,'mapQuery',{hint:'متنی که روی Google Maps جستجو می‌شود؛ هرچه دقیق‌تر، علامت نقشه درست‌تر.'}),
+       h('h3',{},'تلفن‌ها'),
+       listEditor(c.phones,()=>({label:'تلفن همراه',number:''}),p=>h('div',{class:'row2'},field('عنوان',p,'label'),field('شماره',p,'number',{dir:'ltr'}))),
+       (()=>{const sel=h('select',{onchange:()=>{c.callIndex=+sel.value;touch()}});
+         const f=()=>{sel.replaceChildren();c.phones.forEach((p,i)=>sel.append(h('option',{value:i,selected:i===(c.callIndex||0)},(p.label||'')+' — '+(p.number||''))))};f();
+         sel.addEventListener('focus',f);
+         return h('label',{class:'f'},h('span',{},'شماره‌ی دکمه‌ی «تماس بگیرید»'),sel)})()),
+     h('div',{class:'card'},h('h2',{},'شبکه‌های اجتماعی'),
+       h('div',{class:'note'},'لینک کامل (https://…) یا فقط آیدی (مثل @pouyasamaneh) بنویسید. برای واتس‌اپ شماره‌ی موبایل کافی است. خالی بگذارید تا آیکن بی‌لینک بماند.'),
+       field('واتس‌اپ',s,'whatsapp',{dir:'ltr',ph:'09120039044'}),
+       field('اینستاگرام',s,'instagram',{dir:'ltr',ph:'@username'}),
+       field('تلگرام',s,'telegram',{dir:'ltr',ph:'@username'})));
+ }],
+ ['courses','دوره‌ها و خدمات',()=>{
+   const c=data.courses;
+   return h('div',{},
+     h('div',{class:'card'},h('h2',{},'دوره‌های کامپیوتر'),strList(c.computer,'نام دوره','مثلاً Python')),
+     h('div',{class:'card'},h('h2',{},'دوره‌های حسابداری و مالی'),
+       listEditor(c.accounting,()=>({title:'',note:''}),a=>h('div',{class:'row2'},field('عنوان',a,'title'),field('توضیح کوتاه',a,'note')))),
+     h('div',{class:'card'},h('h2',{},'خدمات اجرایی و پروژه‌ای'),strList(c.services,'عنوان خدمت')));
+ }],
+ ['teachers','اساتید',()=>h('div',{class:'card'},h('h2',{},'اساتید'),
+   h('div',{class:'note'},'ترتیب کارت‌ها همان ترتیب این فهرست است. برای هر استاد می‌توانید صفحه‌ی سوابق جداگانه داشته باشید؛ آدرس صفحه‌ی او: <code>teacher.html?id=…</code>'),
+   listEditor(data.teachers,()=>{const id='t'+Date.now().toString(36);return {id,name:'',role:'',photo:'',link:{text:'سوابق آموزشی، پژوهشی و اجرایی',href:'teacher.html?id='+id},records:{edu:[],research:[],exec:[]}}},(t)=>h('div',{},
+     h('div',{class:'row2'},field('نام',t,'name'),field('سمت و تخصص',t,'role')),
+     h('span',{class:'f'},h('span',{},'عکس')),imgPicker(t,'photo',700),
+     h('div',{class:'row2'},field('متن لینک زیر عکس',t.link,'text'),field('آدرس لینک',t.link,'href',{dir:'ltr',hint:'برای صفحه‌ی سوابق: teacher.html?id='+t.id+' — برای حذف لینک، متن را خالی بگذارید.'})),
+     h('details',{},h('summary',{},'سوابق (صفحه‌ی اختصاصی استاد)'),
+       h('h3',{},'سوابق آموزشی'),recList(t.records.edu),
+       h('h3',{},'سوابق پژوهشی'),recList(t.records.research),
+       h('h3',{},'سوابق اجرایی'),recList(t.records.exec))),
+   '+ افزودن استاد'))],
+ ['records','سوابق آموزشگاه',()=>h('div',{},
+   h('div',{class:'card'},h('h2',{},'سوابق اجرایی'),recList(data.records.exec)),
+   h('div',{class:'card'},h('h2',{},'سوابق آموزشی'),recList(data.records.edu)))],
+ ['slides','اسلایدر',()=>h('div',{class:'card'},h('h2',{},'اسلایدر بالای صفحه'),
+   h('div',{class:'note'},'سه اسلاید ثابت است و هر ۳ ثانیه عوض می‌شود. عکس بهتر است افقی و حدود ۱۶۰۰ در ۹۰۰ پیکسل باشد.'),
+   data.slides.map((s,i)=>h('div',{class:'item'},h('h3',{},'اسلاید '+(i+1)),imgPicker(s,'image',1600),field('عنوان',s,'title'),field('متن',s,'text',{area:1,rows:2}))))],
+ ['dejavu','صفحه دژاوو',()=>h('div',{class:'card'},h('h2',{},'صفحه‌ی نرم‌افزارهای دژاوو'),
+   field('عنوان صفحه',data.dejavu,'title'),field('معرفی نماینده',data.dejavu,'rep'),field('متن بخش نرم‌افزارها',data.dejavu,'body',{area:1,rows:4}),field('شماره‌ی تماس',data.dejavu,'phone',{dir:'ltr'}))],
+ ['images','تصاویر',()=>{
+   const box=h('div',{class:'card'},h('h2',{},'همه‌ی تصاویر سایت (پوشه‌ی images)'),
+     h('div',{class:'note'},'«جایگزین» عکس را با همان نام عوض می‌کند و همه‌جا که از آن استفاده شده تغییر می‌کند. تصاویر بزرگ خودکار کوچک و بهینه می‌شوند. عکس‌ها بلافاصله روی مخزن ثبت می‌شوند (نیازی به «ذخیره» نیست).'));
+   const g=h('div',{class:'grid'});
+   const redraw=()=>{tabRender()};
+   imgs.forEach(i=>{
+     const ext=i.name.split('.').pop().toLowerCase();
+     g.append(h('div',{class:'thumb'},h('img',{src:'images/'+i.name+'?t='+bust,alt:''}),h('div',{dir:'ltr'},i.name),h('div',{},Math.round(i.size/1024)+' KB'),
+       h('button',{type:'button',onclick:()=>pickFile(async f=>{say('در حال جایگزینی…');try{await putImage(i.name,await toBlob(f,ext==='jpeg'?'jpg':ext,1600));say('جایگزین شد.','ok');redraw()}catch(e){say('خطا: '+e.message,'err')}})},'جایگزین'),
+       h('button',{type:'button',class:'del',onclick:async()=>{if(!confirm('عکس '+i.name+' حذف شود؟ اگر جایی استفاده شده باشد خالی دیده می‌شود.'))return;
+         try{await gh('contents/images/'+encodeURIComponent(i.name),{method:'DELETE',body:JSON.stringify({message:'حذف عکس '+i.name,sha:i.sha,branch:cfg.branch})});imgs=imgs.filter(x=>x!==i);say('حذف شد.','ok');redraw()}catch(e){say('خطا: '+e.message,'err')}}},'حذف')));
+   });
+   box.append(g,h('p',{style:'margin-top:12px'},h('button',{type:'button',class:'b1',onclick:()=>pickFile(async f=>{say('در حال آپلود…');try{await uploadNew(f,1600);say('آپلود شد.','ok');redraw()}catch(e){say('خطا: '+e.message,'err')}})},'آپلود عکس جدید')));
+   return box;
+ }]
+];
+function drawTabs(){
+  const t=$('#tabs');t.replaceChildren();
+  TABS.forEach(([id,label])=>t.append(h('button',{type:'button','aria-current':id===tab,onclick:()=>{tab=id;drawTabs();draw()}},label)));
+}
+function tabRender(){const t=TABS.find(x=>x[0]===tab);$('#pane').replaceChildren(t[2]())}
+function draw(){tabRender()}
+
+/* ---------- start ---------- */
+$('#repo').value=cfg.repo;$('#branch').value=cfg.branch;$('#remember').checked=!!cfg.remember;if(cfg.remember)$('#token').value=cfg.token||'';
+async function login(){
+  const b=$('#connect');b.disabled=true;$('#loginmsg').textContent='';
+  cfg={repo:$('#repo').value.trim(),branch:$('#branch').value.trim()||'master',token:$('#token').value.trim(),remember:$('#remember').checked};
+  try{
+    if(!cfg.token)throw new Error('توکن را وارد کنید.');
+    await connect();
+    if(cfg.remember)localStorage.setItem(LS,JSON.stringify(cfg));else localStorage.removeItem(LS);
+  }catch(e){$('#loginmsg').textContent=e.status===401?'توکن نامعتبر یا منقضی شده است.':e.status===404?'مخزن یا فایل content.json پیدا نشد؛ نام مخزن و دسترسی توکن را بررسی کنید.':e.message}
+  b.disabled=false;
+}
+$('#connect').addEventListener('click',login);
+$('#token').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+$('#save').addEventListener('click',save);
+$('#logout').addEventListener('click',()=>{if(dirty&&!confirm('تغییرات ذخیره‌نشده از بین می‌رود. خارج می‌شوید؟'))return;dirty=false;localStorage.removeItem(LS);location.reload()});
+$('#dl').addEventListener('click',()=>{const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),download:'content-backup.json'});a.click()});
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+if(cfg.remember&&cfg.token)login();
+</script>
+</body>
+</html>

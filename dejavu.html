@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>محصولات دژاوو در استان گلستان | آموزشگاه پویا سامانه</title>
-<meta name="description" content="نماینده فروش محصولات دژاوو در استان گلستان">
+<title>نرم‌افزارهای حسابداری دژاوو در استان گلستان | آموزشگاه پویا سامانه</title>
+<meta name="description" content="نماینده فروش نرم‌افزارهای حسابداری دژاوو در استان گلستان">
 <meta name="theme-color" content="#2a6c7c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -29,31 +29,46 @@ p{max-width:62ch}
 .btn{display:inline-block;background:var(--ink);color:#fff;font:600 .95rem Vazirmatn,Tahoma,sans-serif;padding:8px 22px;border:2px solid var(--ink);border-radius:10px;text-decoration:none;margin:8px 8px 0 0}
 .btn.alt{background:transparent;color:var(--ink)}
 address{font-style:normal;display:grid;gap:4px}
+.ico{width:17px;height:17px;vertical-align:-3px;margin-inline-end:6px;color:var(--menu)}
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol></svg>
 <header class="top"><nav aria-label="منوی صفحه">
   <b>پویا سامانه</b>
   <a href="index.html#teachers">بازگشت به صفحه اصلی</a>
 </nav></header>
 <main>
   <section class="card">
-    <h1>محصولات دژاوو در استان گلستان</h1>
-    <p class="rep">روح‌الله غلامی، نماینده فروش محصولات دژاوو در استان گلستان</p>
+    <h1 id="d-title">نرم‌افزارهای حسابداری دژاوو در استان گلستان</h1>
+    <p class="rep" id="d-rep">روح‌الله غلامی، نماینده فروش نرم‌افزارهای حسابداری دژاوو در استان گلستان</p>
   </section>
   <section class="card">
-    <h2>محصولات</h2>
-    <p>فهرست محصولات در این بخش قرار می‌گیرد. برای اطلاع از محصولات موجود، قیمت و ثبت سفارش با ما تماس بگیرید.</p>
+    <h2>نرم‌افزارها</h2>
+    <p id="d-body">فهرست نرم‌افزارهای حسابداری دژاوو در این بخش قرار می‌گیرد. برای اطلاع از نرم‌افزارهای موجود، قیمت و ثبت سفارش با ما تماس بگیرید.</p>
   </section>
   <section class="card">
     <h2>تماس</h2>
     <address>
       <span>گرگان، نبش عدالت ۵۸، مجتمع ساوا، طبقه سوم، واحد ۳۶</span>
-      <span>تلفن آموزشگاه: <a href="tel:+981732007422" dir="ltr">017 3200 7422</a></span>
-      <span>تلفن همراه: <a href="tel:+989120039044" dir="ltr">0912 003 9044</a></span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>تلفن آموزشگاه: <a href="tel:+981732007422" dir="ltr">017 3200 7422</a></span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>تلفن همراه: <a id="d-phone" href="tel:+989120039044" dir="ltr">0912 003 9044</a></span>
     </address>
-    <a class="btn" href="tel:+989120039044">تماس بگیرید</a><a class="btn alt" href="index.html">صفحه اصلی</a>
+    <a class="btn" id="d-call" href="tel:+989120039044">تماس بگیرید</a><a class="btn alt" href="index.html">صفحه اصلی</a>
   </section>
 </main>
+<script>
+fetch('content.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(c=>{
+  if(!c||!c.dejavu)return;
+  const x=c.dejavu,$=i=>document.getElementById(i);
+  if(x.title){$('d-title').textContent=x.title;document.title=x.title+' | آموزشگاه پویا سامانه'}
+  if(x.rep)$('d-rep').textContent=x.rep;
+  if(x.body)$('d-body').textContent=x.body;
+  if(x.phone){
+    let n=String(x.phone).replace(/[^\d+]/g,''),t=n.startsWith('+')?n:n.startsWith('0')?'+98'+n.slice(1):'+'+n;
+    $('d-phone').textContent=x.phone;$('d-phone').href='tel:'+t;$('d-call').href='tel:'+t;
+  }
+}).catch(()=>{});
+</script>
 </body>
 </html>

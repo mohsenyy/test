@@ -52,7 +52,7 @@ a{color:var(--link)}
 .actions{padding-block:18px 0}
 #teachers{background:radial-gradient(circle at 20% 0,rgba(255,255,255,.08),transparent 45%),radial-gradient(circle at 90% 100%,rgba(11,92,173,.35),transparent 50%),#0f1d3a;color:#fff;border:0}
 #teachers h2{border-color:var(--mark)}
-.tgrid{display:grid;gap:26px 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tgrid{display:grid;gap:26px 14px;grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
 .tcard{text-align:center}
 .tcard img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block;margin:0 auto 10px;background:#e4e4de}
 .tcard h3{font-size:1.2rem;font-weight:800;line-height:1.6;color:#fff;margin-top:4px}
@@ -87,14 +87,23 @@ aside ul{list-style:none;padding:0}
 aside li{padding:5px 0;border-bottom:1px dotted var(--rule)}
 aside li:last-child{border:0}
 address{font-style:normal;display:grid;gap:4px;font-size:.95rem}
-footer{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.5)),#1a0f05 url(images/footer-gold.jpg) center/cover no-repeat;color:#f1e8dc;padding:32px 0 20px;font-size:.92rem;border-radius:18px 18px 0 0}
+footer{background:linear-gradient(135deg,rgba(252,226,150,.94),rgba(226,176,66,.9) 55%,rgba(182,128,28,.93)),url(images/footer-gold.jpg) center/cover no-repeat,#c9992f;color:#2b1a03;padding:32px 0 20px;font-size:.92rem;border-radius:18px 18px 0 0}
 .fcols{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-footer h4{color:var(--mark);margin-bottom:6px}
+footer h4{color:#4a2f00;font-weight:800;margin-bottom:6px;border-bottom:2px solid rgba(74,47,0,.45);display:inline-block}
 footer ul{list-style:none;padding:0}
-footer a{color:#fff}
-.legal{margin-top:22px;border-top:1px solid rgba(255,255,255,.28);padding-top:12px;text-align:center}
+footer a{color:#2b1a03;font-weight:600}
+footer li{margin-bottom:4px}
+.ico{width:17px;height:17px;vertical-align:-3px;margin-inline-end:6px;flex:none}
+footer .ico{color:#4a2f00}
+.soc{display:flex;gap:10px;margin-top:10px}
+.soc a{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#2b1a03;color:#f9dc8f;align-items:center;justify-content:center}
+.soc svg{width:20px;height:20px}
+.map{margin-top:22px}
+.map iframe{width:100%;height:240px;border:0;border-radius:14px;display:block;background:#e9dcb9}
+.map a{display:inline-block;margin-top:8px}
+.legal{margin-top:22px;border-top:1px solid rgba(43,26,3,.35);padding-top:12px;text-align:center}
 .ver{margin-top:6px;font-size:.85rem}
-.linkbtn{background:none;border:0;color:var(--mark);font:inherit;text-decoration:underline;cursor:pointer;padding:0 6px}
+.linkbtn{background:none;border:0;color:#4a2f00;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0 6px}
 #update{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--ink);color:#fff;border:2px solid var(--mark);border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:520px;margin-inline:auto}
 #update[hidden]{display:none}
 #update .btn{background:var(--mark);color:var(--ink);border-color:var(--mark)}
@@ -105,6 +114,12 @@ footer a{color:#fff}
 </head>
 <body>
 <div class="wall" aria-hidden="true"><canvas id="powder"></canvas></div>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path transform="translate(6.3 6.2) scale(.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+</svg>
 <header class="top"><nav aria-label="منوی اصلی">
   <b>پویا سامانه</b>
   <a href="#computer">کامپیوتر</a><a href="#accounting">حسابداری</a><a href="#services">خدمات</a><a href="#teachers">اساتید</a><a href="#records">سوابق</a><a href="#about">درباره ما</a><a href="#contact">تماس و ثبت‌نام</a>
@@ -171,13 +186,16 @@ footer a{color:#fff}
     <div class="tgrid">
       <article class="tcard"><img src="images/teacher1.jpg" alt="تصویر روح‌الله غلامی" loading="lazy" onerror="this.onerror=null;this.src='images/teacher-placeholder.svg'">
         <h3>روح‌الله غلامی</h3><p class="role">کارشناس ارشد مدیریت مالی</p>
-        <p class="role"><a class="rolelink" href="dejavu.html">نماینده فروش محصولات دژاوو در استان گلستان</a></p></article>
+        <p class="role"><a class="rolelink" href="dejavu.html">نماینده فروش نرم‌افزارهای حسابداری دژاوو در استان گلستان</a></p></article>
       <article class="tcard"><img src="images/teacher2.jpg" alt="تصویر محسن یعقوبی" loading="lazy" onerror="this.onerror=null;this.src='images/teacher-placeholder.svg'">
-        <h3>محسن یعقوبی</h3><p class="role">کارشناس ارشد مهندسی نرم‌افزار</p></article>
+        <h3>محسن یعقوبی</h3><p class="role">کارشناس ارشد مهندسی نرم‌افزار</p>
+        <p class="role"><a class="rolelink" href="teacher.html?id=mohsen">سوابق آموزشی، پژوهشی و اجرایی</a></p></article>
       <article class="tcard"><img src="images/teacher3.jpg" alt="تصویر مهدی یعقوبی" loading="lazy" onerror="this.onerror=null;this.src='images/teacher-placeholder.svg'">
-        <h3>مهدی یعقوبی</h3><p class="role">دکترای هوش مصنوعی</p></article>
+        <h3>مهدی یعقوبی</h3><p class="role">دکترای هوش مصنوعی</p>
+        <p class="role"><a class="rolelink" href="teacher.html?id=mehdi">سوابق آموزشی، پژوهشی و اجرایی</a></p></article>
       <article class="tcard"><img src="images/teacher4.jpg" alt="تصویر محمود یعقوبی" loading="lazy" onerror="this.onerror=null;this.src='images/teacher-placeholder.svg'">
-        <h3>محمود یعقوبی</h3><p class="role">کارشناس ارشد مهندسی نرم‌افزار</p></article>
+        <h3>محمود یعقوبی</h3><p class="role">کارشناس ارشد مهندسی نرم‌افزار</p>
+        <p class="role"><a class="rolelink" href="teacher.html?id=mahmood">سوابق آموزشی، پژوهشی و اجرایی</a></p></article>
     </div>
   </section>
   <section id="records">
@@ -199,21 +217,21 @@ footer a{color:#fff}
   </section>
   <section id="about" class="about">
     <h2>درباره آموزشگاه</h2>
-    <p>آموزشگاه کامپیوتر و حسابداری پویا سامانه در شهر گرگان، استان گلستان فعالیت می‌کند و تحت نظارت سازمان فنی و حرفه‌ای کل کشور است.</p>
+    <p id="r-about">آموزشگاه کامپیوتر و حسابداری پویا سامانه در شهر گرگان، استان گلستان فعالیت می‌کند و تحت نظارت سازمان فنی و حرفه‌ای کل کشور است.</p>
   </section>
 </div>
 
 <aside>
   <div class="box" id="contact">
     <h3>تماس و ثبت‌نام</h3>
-    <address>
+    <address id="r-contact">
       <span>گرگان، نبش عدالت ۵۸، مجتمع ساوا، طبقه سوم، واحد ۳۶</span>
-      <span>تلفن آموزشگاه: <a href="tel:+981732007422" dir="ltr">017 3200 7422</a></span>
-      <span>تلفن همراه: <a href="tel:+989112755805" dir="ltr">0911 275 5805</a></span>
-      <span>تلفن همراه: <a href="tel:+989120039044" dir="ltr">0912 003 9044</a></span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>تلفن آموزشگاه: <a href="tel:+981732007422" dir="ltr">017 3200 7422</a></span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>تلفن همراه: <a href="tel:+989112755805" dir="ltr">0911 275 5805</a></span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>تلفن همراه: <a href="tel:+989120039044" dir="ltr">0912 003 9044</a></span>
       <span>ایمیل: <a href="mailto:mohsen.yy@gmail.com" dir="ltr">mohsen.yy@gmail.com</a></span>
     </address>
-    <p style="margin-top:12px"><a class="btn" href="tel:+989112755805">تماس بگیرید</a></p>
+    <p style="margin-top:12px"><a class="btn" id="r-call" href="tel:+989112755805">تماس بگیرید</a></p>
   </div>
   <div class="box">
     <h3>دسترسی سریع</h3>
@@ -225,8 +243,13 @@ footer a{color:#fff}
 <footer><div class="in">
   <div class="fcols">
     <div><h4>دوره‌ها</h4><ul><li><a href="#computer">کامپیوتر</a></li><li><a href="#accounting">حسابداری و مالی</a></li><li><a href="#services">خدمات اجرایی</a></li></ul></div>
-    <div><h4>آموزشگاه</h4><ul><li>گرگان، استان گلستان</li><li>تحت نظارت سازمان فنی و حرفه‌ای</li></ul></div>
-    <div><h4>ارتباط</h4><ul><li><a href="tel:+981732007422" dir="ltr">017 3200 7422</a></li><li><a href="tel:+989112755805" dir="ltr">0911 275 5805</a></li><li><a href="tel:+989120039044" dir="ltr">0912 003 9044</a></li></ul></div>
+    <div><h4>آموزشگاه</h4><ul id="r-faddr"><li>استان گلستان، گرگان، نبش عدالت ۵۸، مجتمع ساوا، طبقه سوم، واحد ۳۶</li></ul></div>
+    <div><h4>ارتباط</h4><ul id="r-fphones"><li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+981732007422" dir="ltr">017 3200 7422</a></li><li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+989112755805" dir="ltr">0911 275 5805</a></li><li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+989120039044" dir="ltr">0912 003 9044</a></li></ul>
+      <div class="soc" id="r-soc"><a href="#" onclick="return false" aria-label="واتس‌اپ" data-todo="whatsapp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a><a href="#" onclick="return false" aria-label="اینستاگرام" data-todo="instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a href="#" onclick="return false" aria-label="تلگرام" data-todo="telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a></div></div>
+  </div>
+  <div class="map">
+    <iframe id="r-map" src="https://www.google.com/maps?q=%DA%AF%D8%B1%DA%AF%D8%A7%D9%86%D8%8C%20%D9%86%D8%A8%D8%B4%20%D8%B9%D8%AF%D8%A7%D9%84%D8%AA%2058%D8%8C%20%D9%85%D8%AC%D8%AA%D9%85%D8%B9%20%D8%B3%D8%A7%D9%88%D8%A7&hl=fa&z=16&output=embed" title="نقشه‌ی آموزشگاه پویا سامانه" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <a id="r-maplink" href="https://www.google.com/maps/search/?api=1&query=%DA%AF%D8%B1%DA%AF%D8%A7%D9%86%D8%8C%20%D9%86%D8%A8%D8%B4%20%D8%B9%D8%AF%D8%A7%D9%84%D8%AA%2058%D8%8C%20%D9%85%D8%AC%D8%AA%D9%85%D8%B9%20%D8%B3%D8%A7%D9%88%D8%A7" target="_blank" rel="noopener">مسیریابی در Google Maps</a>
   </div>
   <div class="legal">
     <div>© آموزشگاه کامپیوتر و حسابداری پویا سامانه</div>
@@ -393,5 +416,6 @@ void main(){
   document.addEventListener('visibilitychange',go);
 })();
 </script>
+<script src="render.js" defer></script>
 </body>
 </html>
