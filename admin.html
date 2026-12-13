@@ -59,14 +59,13 @@ summary{cursor:pointer;font-weight:600}
 <body>
 <header class="bar"><b>پنل مدیریت پویا سامانه</b><a href="index.html" target="_blank" rel="noopener">مشاهده سایت</a><button id="logout" hidden>خروج</button></header>
 
-<main id="login" class="wrap">
+<main id="login" class="wrap" hidden>
   <div class="card">
-    <h2>ورود</h2>
-    <div class="note">برای ورود به یک «توکن دسترسی GitHub» نیاز دارید که فقط به همین مخزن، با دسترسی <b>Contents: Read and write</b> داده شده باشد. توکن فقط در مرورگر شما می‌ماند و جای دیگری فرستاده نمی‌شود. روی رایانه‌ی عمومی گزینه‌ی «به‌خاطر بسپار» را روشن نکنید.</div>
+    <h2>ورود اولیه / تنظیم حساب</h2>
+    <div class="note">برای ورود به یک «توکن دسترسی GitHub» نیاز دارید که فقط به همین مخزن، با دسترسی <b>Contents: Read and write</b> داده شده باشد. پس از ورود، در بخش «حساب ادمین» می‌توانید نام کاربری و رمز بسازید تا دفعه‌های بعد فقط با آن‌ها وارد شوید. توکن فقط تا بستن مرورگر در حافظه‌ی همین تب می‌ماند.</div>
     <label class="f"><span>مخزن (کاربر/نام)</span><input id="repo" dir="ltr"></label>
     <label class="f"><span>شاخه</span><input id="branch" dir="ltr"></label>
     <label class="f"><span>توکن دسترسی</span><input id="token" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_…"></label>
-    <label class="f"><input id="remember" type="checkbox" style="width:auto"> به‌خاطر بسپار (فقط روی رایانه‌ی شخصی)</label>
     <button class="b1" id="connect">ورود</button>
     <p id="loginmsg" class="msg err" style="margin-top:10px"></p>
   </div>
@@ -83,9 +82,11 @@ summary{cursor:pointer;font-weight:600}
   <button class="b1" id="save" type="button">ذخیره و انتشار</button>
 </div>
 
+<script src="vault.js"></script>
 <script>
-const LS='pouya_admin_cfg';
-let cfg=Object.assign({repo:'mohsenyy/test',branch:'master',token:'',remember:false},JSON.parse(localStorage.getItem(LS)||'null')||{});
+const SS='pouya_admin_session',IDLE=3600000;
+let cfg={repo:'mohsenyy/test',branch:'master',token:''};
+let vaultSha=null,vaultInfo=null;
 let data=null,sha=null,imgs=[],dirty=false,tab='contact',bust=Date.now();
 const $=s=>document.querySelector(s);
 
@@ -133,8 +134,11 @@ async function connect(){
   const f=await gh('contents/content.json'+ref());
   data=JSON.parse(b64str(f.content));sha=f.sha;ensure();
   await loadImages();
+  try{const v=await gh('contents/admin-vault.json'+ref());vaultSha=v.sha;vaultInfo=JSON.parse(b64str(v.content))}catch(e){vaultSha=null;vaultInfo=null}
+  saveSession();
   $('#login').hidden=true;$('#app').hidden=false;$('#savebar').hidden=false;$('#logout').hidden=false;
-  drawTabs();draw();say('آماده');
+  if(!vaultSha&&new URLSearchParams(location.search).get('setup'))tab='account';
+  drawTabs();draw();say(vaultSha?'آماده':'برای ورود بعدی با رمز، از بخش «حساب ادمین» نام کاربری و رمز بسازید.',vaultSha?'':'warn');
 }
 async function save(){
   const b=$('#save');b.disabled=true;say('در حال ذخیره…');
@@ -198,7 +202,7 @@ function imgPicker(obj,key,max){
 
 /* ---------- form helpers ---------- */
 function field(label,obj,key,o={}){
-  const el=o.area?h('textarea',{rows:o.rows||3}):h('input',{type:'text'});
+  const el=o.area?h('textarea',{rows:o.rows||3}):h('input',{type:o.type||'text'});
   el.value=obj[key]==null?'':obj[key];if(o.dir)el.dir=o.dir;if(o.ph)el.placeholder=o.ph;
   el.addEventListener('input',()=>{obj[key]=el.value;touch()});
   return h('label',{class:'f'},h('span',{},label),el,o.hint?h('small',{},o.hint):null);
@@ -277,6 +281,43 @@ const TABS=[
    data.slides.map((s,i)=>h('div',{class:'item'},h('h3',{},'اسلاید '+(i+1)),imgPicker(s,'image',1600),field('عنوان',s,'title'),field('متن',s,'text',{area:1,rows:2}))))],
  ['dejavu','صفحه دژاوو',()=>h('div',{class:'card'},h('h2',{},'صفحه‌ی نرم‌افزارهای دژاوو'),
    field('عنوان صفحه',data.dejavu,'title'),field('معرفی نماینده',data.dejavu,'rep'),field('متن بخش نرم‌افزارها',data.dejavu,'body',{area:1,rows:4}),field('شماره‌ی تماس',data.dejavu,'phone',{dir:'ltr'}))],
+
+ ['account','حساب ادمین',()=>{
+   const o={u:'',p:'',p2:'',hello:false},meter=h('small',{},''),out=h('p',{class:'msg',style:'margin-top:10px'});
+   const btn=h('button',{type:'button',class:'b1',onclick:async()=>{
+     const st=Vault.strength(o.p);
+     if(!o.u.trim()){out.className='msg err';out.textContent='نام کاربری را بنویسید.';return}
+     if(o.p!==o.p2){out.className='msg err';out.textContent='دو رمز یکسان نیستند.';return}
+     if(!st.ok){out.className='msg err';out.textContent='رمز به‌اندازه‌ی کافی قوی نیست (دست‌کم ۱۲ نویسه و قدرت «قوی»).';return}
+     btn.disabled=true;out.className='msg';out.textContent='در حال رمزنگاری…';
+     try{
+       const payload={token:cfg.token,repo:cfg.repo,branch:cfg.branch};
+       let vault;
+       if(o.hello){
+         if(!Vault.supported())throw new Error('این مرورگر از Windows Hello / کلید امنیتی پشتیبانی نمی‌کند.');
+         out.textContent='Windows Hello را تأیید کنید (دو بار تأیید لازم است)…';
+         let en;try{en=await Vault.enroll(o.u.trim())}catch(e){throw new Error(e.message==='prf-unsupported'?'این دستگاه یا مرورگر قابلیت لازم (PRF) را ندارد؛ ویندوز ۱۱ به‌روز و Chrome/Edge 147 یا Firefox 148+ لازم است.':e.name==='NotAllowedError'?'تأیید لغو شد.':e.message)}
+         vault=await Vault.create2(o.u,o.p,payload,en.prf,en.cred);
+       }else vault=await Vault.create(o.u,o.p,payload);
+       const body={message:vaultSha?'به‌روزرسانی حساب ادمین':'ساخت حساب ادمین',content:strb64(JSON.stringify(vault)),branch:cfg.branch};if(vaultSha)body.sha=vaultSha;
+       const r=await gh('contents/admin-vault.json',{method:'PUT',body:JSON.stringify(body)});
+       vaultSha=r.content.sha;o.p=o.p2='';out.className='msg ok';vaultInfo=vault;out.textContent='حساب ذخیره شد'+(vault.v===2?' (با Windows Hello)':'')+'. تا ۱ تا ۲ دقیقه‌ی دیگر می‌توانید از صفحه‌ی ورود وارد شوید.';
+     }catch(e){out.className='msg err';out.textContent='خطا: '+e.message}
+     btn.disabled=false;
+   }},vaultSha?'به‌روزرسانی حساب':'ساخت حساب');
+   const pw=(label,key)=>{const el=h('input',{type:'password',autocomplete:'new-password'});el.dir='ltr';
+     el.addEventListener('input',()=>{o[key]=el.value;if(key==='p'){const s=Vault.strength(el.value);meter.textContent=el.value?'قدرت رمز: '+s.label:''}});
+     return h('label',{class:'f'},h('span',{},label),el,key==='p'?meter:null)};
+   return h('div',{class:'card'},h('h2',{},'نام کاربری و رمز ورود'),
+     h('div',{class:'note'},'توکن GitHub شما با این نام کاربری و رمز رمزنگاری و در مخزن ذخیره می‌شود (فایل admin-vault.json). هر کس این فایل را ببیند فقط داده‌ی رمزشده می‌بیند، اما اگر رمز ضعیف باشد می‌تواند آن را حدس بزند؛ پس رمزی طولانی و منحصربه‌فرد (مثلاً چهار کلمه‌ی تصادفی با عدد) انتخاب کنید و جای امن ذخیره کنید. اگر توکن منقضی شد یا عوض کردید، همین‌جا حساب را دوباره بسازید.'),
+     h('label',{class:'f'},h('span',{},'نام کاربری'),(()=>{const i=h('input',{type:'text',autocomplete:'username'});i.dir='ltr';i.addEventListener('input',()=>o.u=i.value);return i})()),
+     pw('رمز عبور','p'),pw('تکرار رمز','p2'),
+     h('label',{class:'f'},h('span',{},'ورود دومرحله‌ای'),h('span',{style:'display:flex;gap:8px;align-items:flex-start;font-weight:400'},
+       (()=>{const c=h('input',{type:'checkbox',style:'width:auto;margin-top:6px'});c.addEventListener('change',()=>o.hello=c.checked);return c})(),
+       h('span',{},'ورود را به Windows Hello (اثر انگشت، چهره یا PIN ویندوز) یا کلید امنیتی هم وابسته کن. بدون دستگاه شما، حتی با دانستن رمز هم نمی‌توان وارد شد.')),
+       h('small',{},vaultInfo?(vaultInfo.v===2?'وضعیت فعلی: رمز + Windows Hello فعال است.':'وضعیت فعلی: فقط رمز.'):'')),
+     btn,out);
+ }],
  ['images','تصاویر',()=>{
    const box=h('div',{class:'card'},h('h2',{},'همه‌ی تصاویر سایت (پوشه‌ی images)'),
      h('div',{class:'note'},'«جایگزین» عکس را با همان نام عوض می‌کند و همه‌جا که از آن استفاده شده تغییر می‌کند. تصاویر بزرگ خودکار کوچک و بهینه می‌شوند. عکس‌ها بلافاصله روی مخزن ثبت می‌شوند (نیازی به «ذخیره» نیست).'));
@@ -295,30 +336,43 @@ const TABS=[
 ];
 function drawTabs(){
   const t=$('#tabs');t.replaceChildren();
-  TABS.forEach(([id,label])=>t.append(h('button',{type:'button','aria-current':id===tab,onclick:()=>{tab=id;drawTabs();draw()}},label)));
+  TABS.forEach(([id,label])=>t.append(h('button',{type:'button','aria-current':id===tab?'true':null,onclick:()=>{tab=id;drawTabs();draw()}},label)));
 }
 function tabRender(){const t=TABS.find(x=>x[0]===tab);$('#pane').replaceChildren(t[2]())}
 function draw(){tabRender()}
 
-/* ---------- start ---------- */
-$('#repo').value=cfg.repo;$('#branch').value=cfg.branch;$('#remember').checked=!!cfg.remember;if(cfg.remember)$('#token').value=cfg.token||'';
+/* ---------- session / start ---------- */
+function saveSession(){sessionStorage.setItem(SS,JSON.stringify({token:cfg.token,repo:cfg.repo,branch:cfg.branch,ts:Date.now()}))}
+function loadSession(){try{const s=JSON.parse(sessionStorage.getItem(SS)||'null');if(s&&Date.now()-s.ts<IDLE)return s}catch(e){}return null}
+function logout(){sessionStorage.removeItem(SS);location.replace('login.html')}
+let lastAct=Date.now();
+['click','keydown','input','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(Date.now()-lastAct>30000&&cfg.token)saveSession();lastAct=Date.now()},{passive:true}));
+setInterval(()=>{if(cfg.token&&Date.now()-lastAct>IDLE){alert('به‌دلیل عدم فعالیت از حساب خارج شدید.');dirty=false;logout()}},60000);
+
+$('#repo').value=cfg.repo;$('#branch').value=cfg.branch;
 async function login(){
   const b=$('#connect');b.disabled=true;$('#loginmsg').textContent='';
-  cfg={repo:$('#repo').value.trim(),branch:$('#branch').value.trim()||'master',token:$('#token').value.trim(),remember:$('#remember').checked};
+  cfg={repo:$('#repo').value.trim(),branch:$('#branch').value.trim()||'master',token:$('#token').value.trim()};
   try{
     if(!cfg.token)throw new Error('توکن را وارد کنید.');
     await connect();
-    if(cfg.remember)localStorage.setItem(LS,JSON.stringify(cfg));else localStorage.removeItem(LS);
-  }catch(e){$('#loginmsg').textContent=e.status===401?'توکن نامعتبر یا منقضی شده است.':e.status===404?'مخزن یا فایل content.json پیدا نشد؛ نام مخزن و دسترسی توکن را بررسی کنید.':e.message}
+  }catch(e){cfg.token='';$('#loginmsg').textContent=e.status===401?'توکن نامعتبر یا منقضی شده است.':e.status===404?'مخزن یا فایل content.json پیدا نشد؛ نام مخزن و دسترسی توکن را بررسی کنید.':e.message}
   b.disabled=false;
 }
 $('#connect').addEventListener('click',login);
 $('#token').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 $('#save').addEventListener('click',save);
-$('#logout').addEventListener('click',()=>{if(dirty&&!confirm('تغییرات ذخیره‌نشده از بین می‌رود. خارج می‌شوید؟'))return;dirty=false;localStorage.removeItem(LS);location.reload()});
+$('#logout').addEventListener('click',()=>{if(dirty&&!confirm('تغییرات ذخیره‌نشده از بین می‌رود. خارج می‌شوید؟'))return;dirty=false;logout()});
 $('#dl').addEventListener('click',()=>{const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),download:'content-backup.json'});a.click()});
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-if(cfg.remember&&cfg.token)login();
+(async()=>{
+  const sess=loadSession(),setup=new URLSearchParams(location.search).get('setup');
+  if(sess){
+    cfg={repo:sess.repo,branch:sess.branch,token:sess.token};
+    try{await connect();return}catch(e){sessionStorage.removeItem(SS);cfg.token=''}
+  }
+  if(setup){$('#login').hidden=false}else location.replace('login.html');
+})();
 </script>
 </body>
 </html>

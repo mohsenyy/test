@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ورود مدیر | آموزشگاه پویا سامانه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--menu:#2a6c7c;--ink:#16212b;--line:#d3dde2;--bad:#b3261e;--mark:#f2b134}
+*{box-sizing:border-box;margin:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.8;min-height:100vh;display:grid;place-items:center;padding:16px;background:#0a1530 url(images/wallpaper.jpg) center/cover fixed no-repeat}
+.card{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:28px 24px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.logo{width:56px;height:56px;border-radius:14px;background:var(--menu);color:#fff;display:grid;place-items:center;font-size:1.6rem;margin:0 auto 10px}
+h1{font-size:1.25rem;font-weight:800;text-align:center}
+p.sub{text-align:center;color:#5b6b76;font-size:.9rem;margin-bottom:18px}
+label{display:block;font-size:.88rem;font-weight:600;margin-bottom:12px}
+input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;margin-top:3px}
+input:focus{outline:3px solid rgba(42,108,124,.35);border-color:var(--menu)}
+.pw{position:relative;display:block}
+.pw button{position:absolute;inset-inline-start:6px;top:calc(50% + 2px);transform:translateY(-50%);background:none;border:0;color:var(--menu);font:inherit;font-size:.8rem;cursor:pointer;padding:4px 6px}
+.go{width:100%;background:var(--menu);color:#fff;border:0;border-radius:10px;padding:11px;font:inherit;font-weight:700;cursor:pointer;margin-top:4px}
+.go:disabled{opacity:.6;cursor:default}
+.err{color:var(--bad);font-size:.88rem;min-height:1.4em;margin-top:10px;text-align:center}
+.foot{margin-top:16px;text-align:center;font-size:.82rem}
+.foot a{color:var(--menu)}
+</style>
+</head>
+<body>
+<form class="card" id="f" autocomplete="on">
+  <div class="logo" aria-hidden="true">🔐</div>
+  <h1>ورود مدیر سایت</h1>
+  <p class="sub">آموزشگاه کامپیوتر و حسابداری پویا سامانه</p>
+  <label>نام کاربری<input id="u" name="username" autocomplete="username" dir="ltr" required autofocus></label>
+  <label>رمز عبور<span class="pw"><input id="p" name="password" type="password" autocomplete="current-password" dir="ltr" required><button type="button" id="eye">نمایش</button></span></label>
+  <button class="go" id="go" type="submit">ورود</button>
+  <p class="err" id="err" role="alert"></p>
+  <p class="foot"><a href="admin.html?setup=1">ورود اولیه / تنظیم حساب با توکن GitHub</a> · <a href="index.html">بازگشت به سایت</a></p>
+</form>
+<script src="vault.js"></script>
+<script>
+const SS='pouya_admin_session',IDLE=3600000,$=s=>document.querySelector(s);
+try{const s=JSON.parse(sessionStorage.getItem(SS)||'null');if(s&&Date.now()-s.ts<IDLE)location.replace('admin.html')}catch(e){}
+$('#eye').onclick=()=>{const i=$('#p');i.type=i.type==='password'?'text':'password';$('#eye').textContent=i.type==='password'?'نمایش':'پنهان'};
+let fails=0;
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('#go'),er=$('#err');er.textContent='';b.disabled=true;b.textContent='در حال بررسی…';
+  try{
+    const r=await fetch('admin-vault.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error('no-vault');
+    const vault=await r.json();
+    let pay;
+    if(vault.v===2){
+      if(!Vault.supported())throw new Error('no-webauthn');
+      er.textContent='در حال تأیید با Windows Hello…';
+      const prf=await Vault.getPrf(vault);
+      pay=await Vault.open2($('#u').value,$('#p').value,vault,prf);
+    }else pay=await Vault.open($('#u').value,$('#p').value,vault);
+    if(!pay.token||!pay.repo)throw new Error('bad-credentials');
+    sessionStorage.setItem(SS,JSON.stringify({token:pay.token,repo:pay.repo,branch:pay.branch||'master',ts:Date.now()}));
+    location.replace('admin.html');return;
+  }catch(x){
+    const bad=!(x.name==='NotAllowedError'||x.message==='prf-unsupported'||x.message==='no-webauthn'||x.message==='no-vault');
+    if(bad){fails++;await new Promise(r=>setTimeout(r,Math.min(1000*fails,5000)))}
+    er.textContent=x.message==='no-vault'?'هنوز حسابی ساخته نشده است. از لینک «ورود اولیه» پایین صفحه استفاده کنید.'
+      :x.name==='NotAllowedError'?'تأیید Windows Hello لغو شد، زمانش تمام شد، یا این دستگاه همان دستگاهی نیست که ثبت کرده‌اید. دوباره امتحان کنید.'
+      :x.message==='prf-unsupported'?'این مرورگر یا ویندوز، Windows Hello را برای ورود پشتیبانی نمی‌کند. ویندوز ۱۱ به‌روز (به‌روزرسانی فوریه ۲۰۲۶ به بعد) و Chrome/Edge 147 یا Firefox 148 به بالا لازم است.'
+      :x.message==='no-webauthn'?'این مرورگر از Windows Hello / کلید امنیتی پشتیبانی نمی‌کند.'
+      :'نام کاربری یا رمز عبور اشتباه است.';
+  }
+  b.disabled=false;b.textContent='ورود';
+});
+</script>
+</body>
+</html>
