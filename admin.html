@@ -87,6 +87,7 @@ summary{cursor:pointer;font-weight:600}
 const SS='pouya_admin_session',IDLE=3600000;
 let cfg={repo:'mohsenyy/test',branch:'master',token:''};
 let vaultSha=null,vaultInfo=null;
+const HELLO=false; // ورود با Windows Hello فعلاً غیرفعال است؛ برای فعال‌سازی دوباره true کنید.
 let data=null,sha=null,imgs=[],dirty=false,tab='contact',bust=Date.now();
 const $=s=>document.querySelector(s);
 
@@ -312,10 +313,10 @@ const TABS=[
      h('div',{class:'note'},'توکن GitHub شما با این نام کاربری و رمز رمزنگاری و در مخزن ذخیره می‌شود (فایل admin-vault.json). هر کس این فایل را ببیند فقط داده‌ی رمزشده می‌بیند، اما اگر رمز ضعیف باشد می‌تواند آن را حدس بزند؛ پس رمزی طولانی و منحصربه‌فرد (مثلاً چهار کلمه‌ی تصادفی با عدد) انتخاب کنید و جای امن ذخیره کنید. اگر توکن منقضی شد یا عوض کردید، همین‌جا حساب را دوباره بسازید.'),
      h('label',{class:'f'},h('span',{},'نام کاربری'),(()=>{const i=h('input',{type:'text',autocomplete:'username'});i.dir='ltr';i.addEventListener('input',()=>o.u=i.value);return i})()),
      pw('رمز عبور','p'),pw('تکرار رمز','p2'),
-     h('label',{class:'f'},h('span',{},'ورود دومرحله‌ای'),h('span',{style:'display:flex;gap:8px;align-items:flex-start;font-weight:400'},
+     HELLO?h('label',{class:'f'},h('span',{},'ورود دومرحله‌ای'),h('span',{style:'display:flex;gap:8px;align-items:flex-start;font-weight:400'},
        (()=>{const c=h('input',{type:'checkbox',style:'width:auto;margin-top:6px'});c.addEventListener('change',()=>o.hello=c.checked);return c})(),
        h('span',{},'ورود را به Windows Hello (اثر انگشت، چهره یا PIN ویندوز) یا کلید امنیتی هم وابسته کن. بدون دستگاه شما، حتی با دانستن رمز هم نمی‌توان وارد شد.')),
-       h('small',{},vaultInfo?(vaultInfo.v===2?'وضعیت فعلی: رمز + Windows Hello فعال است.':'وضعیت فعلی: فقط رمز.'):'')),
+       h('small',{},vaultInfo?(vaultInfo.v===2?'وضعیت فعلی: رمز + Windows Hello فعال است.':'وضعیت فعلی: فقط رمز.'):'')):null,
      btn,out);
  }],
  ['images','تصاویر',()=>{
