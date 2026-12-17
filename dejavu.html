@@ -57,8 +57,9 @@ address{font-style:normal;display:grid;gap:4px}
     <a class="btn" id="d-call" href="tel:+989120039044">تماس بگیرید</a><a class="btn alt" href="index.html">صفحه اصلی</a>
   </section>
 </main>
+<script src="content-loader.js"></script>
 <script>
-fetch('content.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(c=>{
+window.loadContent().then(c=>{
   if(!c||!c.dejavu)return;
   const x=c.dejavu,$=i=>document.getElementById(i);
   if(x.title){$('d-title').textContent=x.title;document.title=x.title+' | آموزشگاه پویا سامانه'}

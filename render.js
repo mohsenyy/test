@@ -1,11 +1,12 @@
 // نمایش محتوای قابل‌ویرایش (content.json) در صفحه‌ی اصلی. اگر فایل در دسترس نباشد، HTML ثابت صفحه نمایش داده می‌شود.
 (async () => {
-  let d;
-  try { const r = await fetch('content.json', { cache: 'no-cache' }); if (!r.ok) return; d = await r.json(); } catch (e) { return; }
+  const d = await window.loadContent();
+  if (!d) return;
+  const B = d.__base || '';
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const v = d.updated ? '?v=' + d.updated : '';
-  const img = p => { p = String(p || ''); return !p || /^(https?:)?\/\//.test(p) ? p : p + v; };
+  const img = p => { p = String(p || ''); return !p || /^(https?:)?\/\//.test(p) ? p : B + p + v; };
   const tel = n => { const x = String(n).replace(/[^\d+]/g, ''); if (x.startsWith('+')) return x; if (x.startsWith('00')) return '+' + x.slice(2); if (x.startsWith('0')) return '+98' + x.slice(1); return '+' + x; };
   const safe = u => /^(https?:\/\/|mailto:|tel:|tg:)/i.test(u) ? u : '';
   const ico = '<svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>';
@@ -34,7 +35,8 @@
   }).join(''));
 
   // سوابق آموزشگاه
-  const tl = a => a && a.length ? `<ul class="tl">${a.map(r => `<li>${r.year ? `<span class="y">${esc(r.year)}</span>` : ''}<strong>${esc(r.title)}</strong>${r.desc ? `<span class="d">${esc(r.desc)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="d" style="color:#5d5d57">به‌زودی تکمیل می‌شود.</p>';
+  const cert = r => r.image ? `<a class="cert" href="${esc(img(r.image))}" data-zoom aria-label="بزرگ‌نمایی گواهی ${esc(r.title)}"><img src="${esc(img(r.image))}" alt="گواهی ${esc(r.title)}" loading="lazy"></a>` : '';
+  const tl = a => a && a.length ? `<ul class="tl">${a.map(r => `<li>${r.year ? `<span class="y">${esc(r.year)}</span>` : ''}<strong>${esc(r.title)}</strong>${r.desc ? `<span class="d">${esc(r.desc)}</span>` : ''}${cert(r)}</li>`).join('')}</ul>` : '<p class="d" style="color:#5d5d57">به‌زودی تکمیل می‌شود.</p>';
   if (d.records) set('#records .rec-grid', `<div class="rec"><h3>سوابق اجرایی</h3>${tl(d.records.exec)}</div><div class="rec"><h3>سوابق آموزشی</h3>${tl(d.records.edu)}</div>`);
 
   // تماس

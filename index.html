@@ -70,6 +70,8 @@ a{color:var(--link)}
 .tl .y{display:block;color:#8a5a00;font-weight:800;font-size:.85rem}
 .tl strong{display:block}
 .tl .d{color:var(--mute);font-size:.92rem}
+.cert{display:block;width:300px;max-width:100%;aspect-ratio:300/480;margin-top:8px;border:1px solid #d9d9d3;border-radius:10px;overflow:hidden;background:#f3f3ef;cursor:zoom-in}
+.cert img{width:100%;height:100%;object-fit:contain;display:block}
 .layout{display:grid;gap:36px;padding-block:32px 48px}
 @media(min-width:860px){.layout{grid-template-columns:minmax(0,1fr) 300px}}
 h2{font-size:1.3rem;font-weight:800;border-bottom:3px solid var(--ink);padding-bottom:4px;margin:0 0 14px}
@@ -408,6 +410,8 @@ void main(){
   document.addEventListener('visibilitychange',go);
 })();
 </script>
+<script src="content-loader.js"></script>
+<script src="lightbox.js" defer></script>
 <script src="render.js" defer></script>
 </body>
 </html>

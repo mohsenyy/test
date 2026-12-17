@@ -115,6 +115,7 @@ async function gh(path,opt={}){
 }
 const u8b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const strb64=t=>u8b64(new TextEncoder().encode(t));
+const imgUrl=p=>/^(https?:)?\/\//.test(p||'')?p:'https://raw.githubusercontent.com/'+cfg.repo+'/'+cfg.branch+'/'+p;
 const b64str=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const ref=()=>'?ref='+encodeURIComponent(cfg.branch);
 
@@ -185,17 +186,17 @@ async function uploadNew(file,max){
 function pickFile(cb){
   const i=h('input',{type:'file',accept:'image/*',onchange:()=>{if(i.files[0])cb(i.files[0])}});i.click();
 }
-function imgPicker(obj,key,max){
-  const prev=h('img',{class:'prev',alt:''}),sel=h('select',{onchange:()=>{obj[key]=sel.value;prev.src=sel.value+'?t='+bust;touch()}});
+function imgPicker(obj,key,max,optional){
+  const prev=h('img',{class:'prev',alt:''}),sel=h('select',{onchange:()=>{obj[key]=sel.value;prev.src=sel.value?imgUrl(sel.value)+'?t='+bust:'';touch()}});
   const up=h('button',{type:'button',class:'b2',onclick:()=>pickFile(async f=>{
     up.disabled=true;say('در حال آپلود عکس…');
     try{obj[key]=await uploadNew(f,max);fill();touch();say('عکس آپلود شد. برای اعمال روی سایت «ذخیره و انتشار» را بزنید.','warn')}catch(e){say('خطا: '+e.message,'err')}
     up.disabled=false;
   })},'آپلود عکس جدید');
   function fill(){
-    sel.replaceChildren();const cur=obj[key]||'',names=imgs.map(i=>'images/'+i.name);if(cur&&!names.includes(cur))names.unshift(cur);
+    sel.replaceChildren();const cur=obj[key]||'',names=imgs.map(i=>'images/'+i.name);if(cur&&!names.includes(cur))names.unshift(cur);if(optional)sel.append(h('option',{value:'',selected:!cur},'— بدون عکس —'));
     names.forEach(n=>sel.append(h('option',{value:n,selected:n===cur},n.replace(/^images\//,''))));
-    prev.src=cur?cur+'?t='+bust:'';
+    prev.src=cur?imgUrl(cur)+'?t='+bust:'';
   }
   fill();
   return h('div',{class:'imgpick'},prev,sel,up);
@@ -230,8 +231,10 @@ function strList(arr,label,ph){
     return h('label',{class:'f'},h('span',{},label),el);
   },'+ افزودن');
 }
-const recList=(arr)=>listEditor(arr,()=>({year:'',title:'',desc:''}),it=>h('div',{},
-  h('div',{class:'row3'},field('سال',it,'year'),field('عنوان',it,'title'),field('توضیح (اختیاری)',it,'desc'))),'+ افزودن سابقه');
+const recList=(arr)=>listEditor(arr,()=>({year:'',title:'',desc:'',image:''}),it=>h('div',{},
+  h('div',{class:'row3'},field('سال',it,'year'),field('عنوان',it,'title'),field('توضیح (اختیاری)',it,'desc')),
+  h('span',{class:'f'},h('span',{},'عکس گواهی (اختیاری)'),h('small',{},'با هر اندازه آپلود کنید؛ در صفحه در قاب ۳۰۰×۴۸۰ نشان داده می‌شود و با کلیک بزرگ می‌شود.')),
+  imgPicker(it,'image',1600,true)),'+ افزودن سابقه');
 
 /* ---------- tabs ---------- */
 const TABS=[
@@ -326,7 +329,7 @@ const TABS=[
    const redraw=()=>{tabRender()};
    imgs.forEach(i=>{
      const ext=i.name.split('.').pop().toLowerCase();
-     g.append(h('div',{class:'thumb'},h('img',{src:'images/'+i.name+'?t='+bust,alt:''}),h('div',{dir:'ltr'},i.name),h('div',{},Math.round(i.size/1024)+' KB'),
+     g.append(h('div',{class:'thumb'},h('img',{src:imgUrl('images/'+i.name)+'?t='+bust,alt:''}),h('div',{dir:'ltr'},i.name),h('div',{},Math.round(i.size/1024)+' KB'),
        h('button',{type:'button',onclick:()=>pickFile(async f=>{say('در حال جایگزینی…');try{await putImage(i.name,await toBlob(f,ext==='jpeg'?'jpg':ext,1600));say('جایگزین شد.','ok');redraw()}catch(e){say('خطا: '+e.message,'err')}})},'جایگزین'),
        h('button',{type:'button',class:'del',onclick:async()=>{if(!confirm('عکس '+i.name+' حذف شود؟ اگر جایی استفاده شده باشد خالی دیده می‌شود.'))return;
          try{await gh('contents/images/'+encodeURIComponent(i.name),{method:'DELETE',body:JSON.stringify({message:'حذف عکس '+i.name,sha:i.sha,branch:cfg.branch})});imgs=imgs.filter(x=>x!==i);say('حذف شد.','ok');redraw()}catch(e){say('خطا: '+e.message,'err')}}},'حذف')));
