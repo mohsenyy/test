@@ -128,7 +128,7 @@ function ensure(){
   D.courses=D.courses||{};D.courses.computer=D.courses.computer||[];D.courses.accounting=D.courses.accounting||[];D.courses.services=D.courses.services||[];
   D.slides=D.slides||[];D.teachers=D.teachers||[];
   D.teachers.forEach(t=>{t.link=t.link||{text:'',href:''};t.records=t.records||{};['edu','research','exec'].forEach(k=>t.records[k]=t.records[k]||[])});
-  D.records=D.records||{};D.records.exec=D.records.exec||[];D.records.edu=D.records.edu||[];D.dejavu=D.dejavu||{};
+  D.records=D.records||{};D.records.exec=D.records.exec||[];D.records.edu=D.records.edu||[];D.dejavu=D.dejavu||{};D.dejavu.products=D.dejavu.products||[];
 }
 async function connect(){
   const repo=await gh('');
@@ -283,8 +283,14 @@ const TABS=[
  ['slides','اسلایدر',()=>h('div',{class:'card'},h('h2',{},'اسلایدر بالای صفحه'),
    h('div',{class:'note'},'سه اسلاید ثابت است و هر ۳ ثانیه عوض می‌شود. عکس بهتر است افقی و حدود ۱۶۰۰ در ۹۰۰ پیکسل باشد.'),
    data.slides.map((s,i)=>h('div',{class:'item'},h('h3',{},'اسلاید '+(i+1)),imgPicker(s,'image',1600),field('عنوان',s,'title'),field('متن',s,'text',{area:1,rows:2}))))],
- ['dejavu','صفحه دژاوو',()=>h('div',{class:'card'},h('h2',{},'صفحه‌ی نرم‌افزارهای دژاوو'),
-   field('عنوان صفحه',data.dejavu,'title'),field('معرفی نماینده',data.dejavu,'rep'),field('متن بخش نرم‌افزارها',data.dejavu,'body',{area:1,rows:4}),field('شماره‌ی تماس',data.dejavu,'phone',{dir:'ltr'}))],
+ ['dejavu','صفحه دژاوو',()=>h('div',{},h('div',{class:'card'},h('h2',{},'صفحه‌ی نرم‌افزارهای دژاوو'),
+   field('عنوان صفحه',data.dejavu,'title'),field('معرفی نماینده',data.dejavu,'rep'),field('متن بخش نرم‌افزارها',data.dejavu,'body',{area:1,rows:4}),field('شماره‌ی تماس',data.dejavu,'phone',{dir:'ltr'})),
+   h('div',{class:'card'},h('h2',{},'محصولات'),
+     h('div',{class:'note'},'هر محصول یک کارت در صفحه‌ی دژاوو می‌سازد. قیمت را آزاد بنویسید (مثلاً «۱۲٬۰۰۰٬۰۰۰ تومان» یا «تماس بگیرید»)؛ اگر فقط عدد بنویسید، خودکار با جداکننده و «تومان» نمایش داده می‌شود. با دکمه‌های ↑ ↓ ✕ ترتیب و حذف را انجام دهید.'),
+     listEditor(data.dejavu.products,()=>({name:'',price:'',desc:'',image:''}),p=>h('div',{},
+       h('div',{class:'row2'},field('نام محصول',p,'name'),field('قیمت',p,'price',{ph:'مثلاً ۱۲۰۰۰۰۰۰'})),
+       field('توضیحات',p,'desc',{area:1,rows:4}),
+       h('span',{class:'f'},h('span',{},'عکس محصول')),imgPicker(p,'image',1200,true)),'+ افزودن محصول')))],
 
  ['account','حساب ادمین',()=>{
    const o={u:'',p:'',p2:'',hello:false},meter=h('small',{},''),out=h('p',{class:'msg',style:'margin-top:10px'});
