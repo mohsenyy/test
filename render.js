@@ -17,6 +17,10 @@
   if (c.computer) set('#computer .list', c.computer.map(x => `<li><strong><bdi>${esc(x)}</bdi></strong></li>`).join(''));
   if (c.accounting) set('#accounting .list', c.accounting.map(x => `<li><strong>${esc(x.title)}</strong>${x.note ? `<span>${esc(x.note)}</span>` : ''}</li>`).join(''));
   if (c.services) set('#services .list', c.services.map(x => `<li><strong>${esc(x)}</strong></li>`).join(''));
+  if (c.webServices) set('#webservices .list', c.webServices.map(x => `<li><strong>${esc(x)}</strong></li>`).join(''));
+  const txt = (sel, t) => { const e = $(sel); if (e && t != null && t !== '') e.textContent = t; };
+  txt('#services h2', c.servicesTitle); txt('#webservices h2', c.webTitle);
+  if (c.webIntro != null && $('#web-intro')) { $('#web-intro').textContent = c.webIntro; $('#web-intro').hidden = !c.webIntro; }
   if (d.about) set('#r-about', esc(d.about));
 
   // اسلایدها (به‌صورت درجا، تا اسلایدر دست‌نخورده بماند)

@@ -125,7 +125,11 @@ async function loadImages(){
 }
 function ensure(){
   const D=data;D.contact=D.contact||{};D.contact.phones=D.contact.phones||[];D.social=D.social||{};
-  D.courses=D.courses||{};D.courses.computer=D.courses.computer||[];D.courses.accounting=D.courses.accounting||[];D.courses.services=D.courses.services||[];
+  D.courses=D.courses||{};
+  if(D.courses.servicesTitle==null)D.courses.servicesTitle='خدمات اجرایی و پروژه‌ای حسابداری';
+  if(D.courses.webTitle==null)D.courses.webTitle='خدمات تولید نرم‌افزار مبتنی بر فرایند تحت وب';
+  if(D.courses.webIntro==null)D.courses.webIntro='شامل موارد زیر می‌باشد:';
+  if(!Array.isArray(D.courses.webServices))D.courses.webServices=["تولید نرم‌افزارهای فروشگاهی و شرکتی تحت وب", "ساخت بسته سیستم‌های اطلاعاتی و پورتال سازمانی برای برنامه‌های مدیریت سیستم‌های اطلاعاتی"];D.courses.computer=D.courses.computer||[];D.courses.accounting=D.courses.accounting||[];D.courses.services=D.courses.services||[];
   D.slides=D.slides||[];D.teachers=D.teachers||[];
   D.teachers.forEach(t=>{t.link=t.link||{text:'',href:''};t.records=t.records||{};['edu','research','exec'].forEach(k=>t.records[k]=t.records[k]||[])});
   D.records=D.records||{};D.records.exec=D.records.exec||[];D.records.edu=D.records.edu||[];D.dejavu=D.dejavu||{};D.dejavu.products=D.dejavu.products||[];
@@ -264,7 +268,8 @@ const TABS=[
      h('div',{class:'card'},h('h2',{},'دوره‌های کامپیوتر'),strList(c.computer,'نام دوره','مثلاً Python')),
      h('div',{class:'card'},h('h2',{},'دوره‌های حسابداری و مالی'),
        listEditor(c.accounting,()=>({title:'',note:''}),a=>h('div',{class:'row2'},field('عنوان',a,'title'),field('توضیح کوتاه',a,'note')))),
-     h('div',{class:'card'},h('h2',{},'خدمات اجرایی و پروژه‌ای'),strList(c.services,'عنوان خدمت')));
+     h('div',{class:'card'},h('h2',{},'خدمات اجرایی و پروژه‌ای حسابداری'),field('عنوان بخش',c,'servicesTitle'),strList(c.services,'عنوان خدمت')),
+     h('div',{class:'card'},h('h2',{},'خدمات تولید نرم‌افزار تحت وب'),field('عنوان بخش',c,'webTitle'),field('متن زیر عنوان (اختیاری)',c,'webIntro'),strList(c.webServices,'عنوان خدمت')));
  }],
  ['teachers','اساتید',()=>h('div',{class:'card'},h('h2',{},'اساتید'),
    h('div',{class:'note'},'ترتیب کارت‌ها همان ترتیب این فهرست است. برای هر استاد می‌توانید صفحه‌ی سوابق جداگانه داشته باشید؛ آدرس صفحه‌ی او: <code>teacher.html?id=…</code>'),
