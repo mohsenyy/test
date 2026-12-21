@@ -1,14 +1,15 @@
 // نسخه را فقط با bump.sh عوض کنید تا version.json هم هماهنگ بماند
-const VERSION = '1.0.35';
+const VERSION = '1.0.36';
 const CACHE = `pouyasys-${VERSION}`;
 const FILES = ['./', './index.html', './dejavu.html', './content.json', './render.js', './content-loader.js', './lightbox.js', './teacher.html', './mohsen.html', './mehdi.html', './mahmood.html', './manifest.webmanifest', './icon.svg', './version.json',
-  './images/slide1.svg', './images/slide2.svg', './images/slide3.svg', './images/teacher-placeholder.svg', './images/wallpaper.jpg', './images/office.jpg', './images/footer-gold.jpg',
+  './images/teacher-placeholder.svg', './images/wallpaper.jpg', './images/footer-gold.jpg',
   './images/teacher1.jpg', './images/teacher2.jpg', './images/teacher3.jpg', './images/teacher4.jpg'];
 
 self.addEventListener('install', e => {
   // بدون skipWaiting: نسخه جدید منتظر می‌ماند تا کاربر دکمه «به‌روزرسانی» را بزند
+  // هر فایل جداگانه ذخیره می‌شود تا حذف شدن یک عکس (مثلاً از پنل) نصب را خراب نکند
   e.waitUntil(caches.open(CACHE).then(c =>
-    c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
+    Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => {})))));
 });
 
 self.addEventListener('message', e => {
