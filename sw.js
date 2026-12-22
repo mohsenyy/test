@@ -1,5 +1,5 @@
 // نسخه را فقط با bump.sh عوض کنید تا version.json هم هماهنگ بماند
-const VERSION = '1.0.36';
+const VERSION = '1.0.37';
 const CACHE = `pouyasys-${VERSION}`;
 const FILES = ['./', './index.html', './dejavu.html', './content.json', './render.js', './content-loader.js', './lightbox.js', './teacher.html', './mohsen.html', './mehdi.html', './mahmood.html', './manifest.webmanifest', './icon.svg', './version.json',
   './images/teacher-placeholder.svg', './images/wallpaper.jpg', './images/footer-gold.jpg',
